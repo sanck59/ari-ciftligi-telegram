@@ -30,7 +30,7 @@ h2{margin:6px 0 10px;text-align:center;font-size:20px;color:#ffd36b}
 .mini{width:30px;height:42px}
 
 /* Masa */
-.masa{position:relative;width:100%;aspect-ratio:1/1.12;border-radius:50px;
+.masa{position:relative;width:100%;aspect-ratio:1/0.9;border-radius:50px;
   background:radial-gradient(ellipse at 50% 42%,#2fa3a3 0%,#1f8284 55%,#17676a 100%);
   border:12px solid #6b3f1d;box-shadow:inset 0 0 0 3px #9a6230,inset 0 0 30px rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.45);overflow:hidden}
 .masa::after{content:'';position:absolute;inset:14px;border-radius:40px;border:2px dashed rgba(255,255,255,.12);pointer-events:none}
@@ -64,16 +64,21 @@ h2{margin:6px 0 10px;text-align:center;font-size:20px;color:#ffd36b}
 
 /* Istaka */
 .rack{position:relative;background:linear-gradient(#b8843f,#8e5d26);border:3px solid #5b3a16;border-radius:12px;padding:8px 6px;box-shadow:inset 0 3px 8px rgba(0,0,0,.4),0 6px 12px rgba(0,0,0,.4)}
-.ray{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;padding:5px 3px;background:linear-gradient(#8a5a26,#a8733a);border-radius:8px;margin-bottom:4px;min-height:58px}
+.ray{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:5px 4px;background:linear-gradient(#8a5a26,#a8733a);border-radius:8px;margin-bottom:5px}
 .ray .hucre{position:relative;aspect-ratio:3/4.2}
 .ray .hucre .tas{position:absolute;inset:0}
-.yanDugme{position:absolute;right:-2px;top:20%;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);padding-left:6px}
-.dizDugme{background:linear-gradient(#ffb457,#e07c18);color:#fff;border:0;border-radius:10px;width:60px;padding:7px 2px;font-size:11px;font-weight:800;box-shadow:0 3px 0 #8a4a0c}
+.dizRow{display:flex;justify-content:center;gap:8px;margin:6px 0}
+#rackAlan{touch-action:none;-webkit-user-select:none}
+.hucre{position:relative;aspect-ratio:3/4.2;border-radius:5px;background:rgba(0,0,0,.18)}
+.hucre .tas{position:absolute;inset:0}
+.hucre.hazirTas .tas{outline:2px solid #ffd36b;outline-offset:1px}
 .eylemler{display:flex;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .ipucu{font-size:12px;text-align:center;color:#d6f2ef;margin:6px 0;min-height:16px}
+.surukle{position:fixed;pointer-events:none;z-index:999;opacity:.9}
 #bit{text-align:center;padding:12px;margin:8px 0;border-radius:14px;background:linear-gradient(#ffe27a,#f0a81c);color:#3b2406;font-weight:900}
 #hata{color:#ffb199;font-size:13px;min-height:18px;text-align:center}
 #bilgi{color:#9be36b;font-size:13px;min-height:18px;text-align:center;font-weight:700}
+#masa{padding-bottom:90px}
 </style>
 </head>
 <body>
@@ -114,11 +119,11 @@ h2{margin:6px 0 10px;text-align:center;font-size:20px;color:#ffd36b}
       <div class="desteAlan"><div class="yigin" id="yigin" onclick="cek('deste')">?</div><span id="deste">0</span> Deste</div>
     </div>
 
-    <div class="rack" id="rackAlan" style="margin-top:8px">
-      <div class="yanDugme">
-        <button class="dizDugme" onclick="diz('seri')">Seri<br>diz</button>
-        <button class="dizDugme" onclick="diz('cift')">Çift<br>diz</button>
-      </div>
+    <div class="dizRow">
+      <button class="btn ikincil" onclick="diz('seri')">Seri diz</button>
+      <button class="btn ikincil" onclick="diz('cift')">Çift diz</button>
+    </div>
+    <div class="rack" id="rackAlan">
       <div id="ray1" class="ray"></div>
       <div id="ray2" class="ray"></div>
     </div>
@@ -300,7 +305,7 @@ async function ayrilOyun() {
   } catch (e) { hata(e.message); }
 }
 async function yenile() {
-  if (!masaId) return;
+  if (!masaId || suruklemede) return;
   try { masa = await rpc('masa_durumu', { p_masa: masaId }); render(); }
   catch (e) { hata(e.message); }
 }
@@ -387,36 +392,82 @@ function render() {
   } else bit.classList.add('gizle');
 }
 
+let suruklemede = false;
+let suruk = null;
+// Istaka: kullanıcının kendi düzeni. Taşlar sürüklenerek istediğin yere konur.
 function istakaCiz() {
-  // Sıra: kullanıcının dizilimi; yeni gelen taşlar sona
   const el = elTaslar();
-  dizilim = dizilim.filter((t) => el.includes(t));
-  el.forEach((t) => { if (!dizilim.includes(t)) dizilim.push(t); });
-  const kal = dizilim.filter((t) => !hazirdeOlan().includes(t));
-  const hazirlar = hazirGrup.flat().concat(hazirCift.flat());
-  // 30 yuva: 2 sıra x 15; önce hazır gruplar (solda), sonra kalanlar
-  const yuva = [];
-  hazirGrup.forEach((g) => g.forEach((t) => yuva.push({ t, tip: 'g' })));
-  hazirCift.forEach((c) => c.forEach((t) => yuva.push({ t, tip: 'c' })));
-  kal.forEach((t) => yuva.push({ t, tip: 'k' }));
-  const yuvalar = [];
-  for (let i = 0; i < 30; i++) yuvalar.push(yuva[i] || null);
-  const r1 = yuvalar.slice(0, 15), r2 = yuvalar.slice(15, 30);
-  const hucre = (x) => {
-    if (!x) return '<div class="hucre"></div>';
-    const sec = secili.includes(x.t) ? ' secili' : '';
-    const dis = x.tip === 'k' ? '' : ' ';
-    return '<div class="hucre" onclick="tasTikla(' + x.t + ',\'' + x.tip + '\')">' + tasHtml(x.t, sec.trim()) + '</div>';
+  dizilim = dizilim.filter((x) => el.includes(x));
+  el.forEach((x) => { if (!dizilim.includes(x)) dizilim.push(x); });
+  const hazir = hazirdeOlan();
+  const hucre = (i) => {
+    const x = dizilim[i];
+    if (x === undefined) return '<div class="hucre" data-s="' + i + '"></div>';
+    const sec = secili.includes(x) ? ' secili' : '';
+    const hz = hazir.includes(x) ? ' hazirTas' : '';
+    return '<div class="hucre' + hz + '" data-s="' + i + '" data-i="' + i + '" data-t="' + x + '">' + tasHtml(x, sec.trim()) + '</div>';
   };
-  $('ray1').innerHTML = r1.map(hucre).join('');
-  $('ray2').innerHTML = r2.map(hucre).join('');
+  let r1 = '', r2 = '';
+  for (let i = 0; i < 8; i++) r1 += hucre(i);
+  for (let i = 8; i < 16; i++) r2 += hucre(i);
+  if (!suruklemede) { $('ray1').innerHTML = r1; $('ray2').innerHTML = r2; }
   $('ipucu').textContent = benimSira() && cekildi()
-    ? 'Taşları seç: 3 taş grup, 2 taş çift. Hazırlanınca düğmeye bas.'
-    : (elTaslar().length ? '' : '');
+    ? 'Taşı parmakla sürükleyip istediğin yere bırak. Seçmek için dokun.'
+    : '';
   $('hazir').innerHTML = (hazirGrup.length || hazirCift.length)
-    ? hazirGrup.map((g, i) => '<div class="takim">' + g.map((t) => '<div style="width:24px">' + tasHtml(t, '') + '</div>').join('') + '</div>').join('') +
-      hazirCift.map((c) => '<div class="takim" style="background:rgba(255,211,107,.25)">' + c.map((t) => '<div style="width:24px">' + tasHtml(t, '') + '</div>').join('') + '</div>').join('')
+    ? hazirGrup.map((g) => '<div class="takim">' + g.map((x) => '<div style="width:24px">' + tasHtml(x, '') + '</div>').join('') + '</div>').join('') +
+      hazirCift.map((c) => '<div class="takim" style="background:rgba(255,211,107,.25)">' + c.map((x) => '<div style="width:24px">' + tasHtml(x, '') + '</div>').join('') + '</div>').join('')
     : '<span class="muted">Henüz hazırlanmış grup yok</span>';
+}
+
+// Sürükle-bırak ve dokunma: tek yerden yönetilir
+function rackBaglan() {
+  const alan = $('rackAlan');
+  alan.addEventListener('pointerdown', (ev) => {
+    const c = ev.target.closest('[data-t]');
+    if (!c) return;
+    suruk = { t: +c.dataset.t, i: +c.dataset.i, x0: ev.clientX, y0: ev.clientY, drag: false, el: c, pid: ev.pointerId, ghost: null };
+    try { alan.setPointerCapture(ev.pointerId); } catch (e) { /* yok say */ }
+  });
+  alan.addEventListener('pointermove', (ev) => {
+    if (!suruk || ev.pointerId !== suruk.pid) return;
+    if (!suruk.drag && Math.hypot(ev.clientX - suruk.x0, ev.clientY - suruk.y0) > 8) {
+      suruk.drag = true;
+      suruklemede = true;
+      const g = suruk.el.cloneNode(true);
+      g.classList.add('surukle');
+      g.style.width = suruk.el.offsetWidth + 'px';
+      g.style.height = suruk.el.offsetHeight + 'px';
+      document.body.appendChild(g);
+      suruk.ghost = g;
+    }
+    if (suruk.drag && suruk.ghost) {
+      suruk.ghost.style.left = (ev.clientX - suruk.el.offsetWidth / 2) + 'px';
+      suruk.ghost.style.top = (ev.clientY - suruk.el.offsetHeight / 2) + 'px';
+    }
+  });
+  const bitis = (ev) => {
+    if (!suruk || ev.pointerId !== suruk.pid) return;
+    const s = suruk;
+    suruk = null;
+    if (s.ghost) s.ghost.remove();
+    if (!s.drag) {
+      suruklemede = false;
+      tasTikla(s.t, hazirdeOlan().includes(s.t) ? 'h' : 'k');
+      return;
+    }
+    const hedef = document.elementFromPoint(ev.clientX, ev.clientY);
+    const c = hedef && hedef.closest ? hedef.closest('[data-s]') : null;
+    if (c) {
+      const j = +c.dataset.s;
+      const [x] = dizilim.splice(s.i, 1);
+      dizilim.splice(Math.min(j, dizilim.length), 0, x);
+    }
+    suruklemede = false;
+    render();
+  };
+  alan.addEventListener('pointerup', bitis);
+  alan.addEventListener('pointercancel', bitis);
 }
 
 function eylemCiz() {
@@ -463,7 +514,7 @@ function tasTikla(t, tip) {
   if (!masa) return;
   if (!benimSira()) { bilgi('Sıra sende değil'); return; }
   if (!cekildi()) { bilgi('Önce desteden ya da atılandan taş çek'); return; }
-  if (tip !== 'k') {
+  if (tip === 'h') {
     // hazırlanmış taşa dokununca hazırlıktan geri alınır
     hazirGrup = hazirGrup.map((g) => g.filter((x) => x !== t)).filter((g) => g.length);
     hazirCift = hazirCift.map((c) => c.filter((x) => x !== t)).filter((c) => c.length);
@@ -600,6 +651,7 @@ function ciftBitir() {
   });
 }
 
+rackBaglan();
 (async () => {
   hata('Bağlanıyor…');
   for (let i = 0; i < 40 && !cfgAl(); i++) await new Promise((r) => setTimeout(r, 200));
