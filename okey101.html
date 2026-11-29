@@ -6,66 +6,80 @@
 <title>101 Okey</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{margin:0;min-height:100%;color:#fff0cf;font-family:-apple-system,Roboto,Arial,sans-serif;overflow-x:hidden;background:#1d3b2a}
-body{background:radial-gradient(circle at 50% 0,#2f7a4a 0,#1a4a2e 50%,#0d2818 100%) fixed}
-#app{max-width:480px;margin:0 auto;padding:10px 10px 28px}
-h2{margin:4px 0 8px;text-align:center;font-size:22px;font-weight:900;color:#ffd54a;text-shadow:0 2px 0 #7a4a00}
-.panel{background:rgba(10,30,18,.7);border:1.5px solid #c9964a;border-radius:16px;padding:10px;margin-bottom:10px}
-.btn{background:linear-gradient(#ffe27a,#f0a81c);color:#3b2406;border:0;border-radius:12px;padding:10px 12px;font-weight:800;font-size:13px;margin:3px 3px 3px 0;box-shadow:0 3px 0 #9a6410}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9a6410}
-.btn.ikincil{background:transparent;color:#fff0cf;border:1px solid #c9964a;box-shadow:none}
-.btn.tehlike{background:transparent;color:#ff8a65;border:1px solid #ff8a65;box-shadow:none}
+html,body{margin:0;min-height:100%;color:#fff;font-family:-apple-system,Roboto,Arial,sans-serif;overflow-x:hidden;background:#0c2a2c}
+#app{max-width:480px;margin:0 auto;padding:6px 6px 16px}
+.gizle{display:none!important}
+.muted{color:#bfe3e0;font-size:12px}
+.btn{background:linear-gradient(#ffd36b,#e9a22b);color:#3b2406;border:0;border-radius:12px;padding:9px 12px;font-weight:800;font-size:13px;margin:3px;box-shadow:0 3px 0 #98660f;white-space:nowrap}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #98660f}
+.btn.ikincil{background:linear-gradient(#e8f6f4,#bfe0dc);color:#0c3a3c;box-shadow:0 3px 0 #6e9e9a}
+.btn.kirmizi{background:linear-gradient(#ff8a7a,#d9473a);color:#fff;box-shadow:0 3px 0 #8a2a20}
 .btn:disabled{opacity:.4}
-.muted{color:#cfe6d6;font-size:12px}
-.satir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.satir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .satir:last-child{border-bottom:0}.grow{flex:1;min-width:0}
-.gizle{display:none}
-.bant{padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.3);font-size:13px;text-align:center;margin-bottom:8px}
-.bant.sira{background:rgba(255,213,74,.22);color:#ffd54a;font-weight:800}
 
-/* Oyuncular */
-.oyuncular{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.oy{background:rgba(0,0,0,.3);border:1.5px solid #3f7a57;border-radius:12px;padding:6px 8px;font-size:12px;min-width:0}
-.oy.sira{border-color:#ffd54a;box-shadow:0 0 10px rgba(255,213,74,.5)}
-.oy b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.oy span{color:#cfe6d6}
+/* Lobi */
+.panel{background:rgba(0,0,0,.35);border:1px solid #2f6f6c;border-radius:16px;padding:10px;margin-bottom:10px}
+h2{margin:6px 0 10px;text-align:center;font-size:20px;color:#ffd36b}
 
-/* Gösterge, deste, atılan */
-.orta{display:flex;gap:14px;justify-content:center;align-items:flex-start;margin:6px 0 4px}
-.kutu{text-align:center;font-size:11px;color:#cfe6d6}
-.kutu .ad{margin-bottom:3px}
-.mini{width:44px;margin:0 auto}
-.yigin{width:50px;height:70px;border-radius:9px;background:repeating-linear-gradient(45deg,#7a1d9c,#7a1d9c 6px,#5a1278 6px,#5a1278 12px);border:2px solid #ffd54a;display:flex;align-items:center;justify-content:center;color:#ffd54a;font-weight:900;font-size:16px;margin:0 auto}
-.cekilebilir{cursor:pointer;animation:zt 1s ease-in-out infinite alternate}
-@keyframes zt{from{transform:scale(1)}to{transform:scale(1.07);filter:drop-shadow(0 0 8px #ffd54a)}}
-.okey-bilgi{text-align:center;font-size:12px;color:#ffe9a8;margin:4px 0 2px;font-weight:700}
+/* Üst bilgi */
+.ust{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 2px 6px}
+.ust .sol{font-size:12px;color:#d6f2ef;line-height:1.3}
+.ust .sol b{color:#ffd36b;font-size:14px}
+.gosterge{display:flex;gap:4px;align-items:center}
+.mini{width:30px;height:42px}
+
+/* Masa */
+.masa{position:relative;width:100%;aspect-ratio:1/1.12;border-radius:50px;
+  background:radial-gradient(ellipse at 50% 42%,#2fa3a3 0%,#1f8284 55%,#17676a 100%);
+  border:12px solid #6b3f1d;box-shadow:inset 0 0 0 3px #9a6230,inset 0 0 30px rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.45);overflow:hidden}
+.masa::after{content:'';position:absolute;inset:14px;border-radius:40px;border:2px dashed rgba(255,255,255,.12);pointer-events:none}
+.koltuk{position:absolute;width:118px;text-align:center;transform:translate(-50%,0);font-size:11px;color:#fff;text-shadow:0 1px 2px #000;z-index:2}
+.koltuk .av{width:54px;height:54px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8fd0c8,#2d6f72);border:3px solid #e9d9b0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#0c3a3c;box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.koltuk.sira .av{border-color:#ffd36b;box-shadow:0 0 0 3px rgba(255,211,107,.5),0 3px 6px rgba(0,0,0,.4)}
+.koltuk b{display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.koltuk span{display:block;color:#ffe9a8;font-weight:700}
+.koltuk .kart{display:inline-block;background:#fff;color:#222;border-radius:4px;padding:0 4px;font-size:10px;margin-top:2px}
+.ortaAlan{position:absolute;left:50%;top:21%;transform:translateX(-50%);width:62%;height:40%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;overflow-y:auto;z-index:1}
+.takimlar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%}
+.takim{display:flex;gap:1px;background:rgba(0,0,0,.18);border-radius:8px;padding:2px;position:relative}
+.takim.tikla{outline:2px dashed #ffd36b;cursor:pointer}
+.atilanAlan{position:absolute;left:24%;top:60%;transform:translate(-50%,-50%);z-index:2;text-align:center;color:#d6f2ef;font-size:11px}
+.desteAlan{position:absolute;right:20%;top:60%;transform:translate(50%,-50%);z-index:2;text-align:center;color:#d6f2ef;font-size:11px}
+.yigin{width:38px;height:54px;border-radius:6px;background:repeating-linear-gradient(45deg,#8e2a1f,#8e2a1f 5px,#6a1d15 5px,#6a1d15 10px);border:2px solid #ffd36b;display:flex;align-items:center;justify-content:center;color:#ffd36b;font-weight:900;margin:0 auto 2px}
+.cekilebilir{cursor:pointer;animation:nab 1s ease-in-out infinite alternate}
+@keyframes nab{from{transform:scale(1)}to{transform:scale(1.08)}}
+.durum{position:absolute;left:50%;top:6px;transform:translateX(-50%);background:rgba(0,0,0,.45);color:#ffe9a8;font-size:12px;font-weight:800;padding:4px 12px;border-radius:14px;z-index:3;white-space:nowrap}
 
 /* Taşlar */
-.tas{position:relative;width:100%;aspect-ratio:3/4.2;border-radius:6px;background:linear-gradient(#fffdf4,#f1e6c4);border-bottom:4px solid #cdb989;box-shadow:0 3px 4px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#222}
-.tas .n{font-size:clamp(12px,4.4vw,19px);line-height:1}
-.tas .d{width:34%;aspect-ratio:1;border-radius:50%;border:2px solid currentColor;margin-top:2px}
-.tas.k{color:#d6322b}.tas.s{color:#d98f00}.tas.m{color:#1f6fd1}.tas.z{color:#1b1b1b}
-.tas.sahte{color:#2a9a54;background:linear-gradient(#f2fff4,#cdeed6)}
-.tas.okey{box-shadow:0 3px 4px rgba(0,0,0,.5),0 0 0 2px #ffd54a}
-.tas.secili{transform:translateY(-8px);box-shadow:0 0 0 3px #ffd54a,0 8px 12px rgba(0,0,0,.5);z-index:3}
-.rack{background:linear-gradient(#b07a3c,#8a5a26);border:3px solid #5f3d17;border-radius:14px;padding:8px 6px;box-shadow:inset 0 3px 10px rgba(0,0,0,.45);margin-bottom:6px}
-.raf{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:6px 4px;background:linear-gradient(#7a4f20,#9a6a30);border-radius:8px;margin:3px 0;min-height:72px}
-.slot{position:relative;aspect-ratio:3/4.2;border-radius:6px;background:rgba(0,0,0,.2);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
-.gruplar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
-.grup{display:flex;gap:2px;align-items:center;background:rgba(0,0,0,.25);border:1px dashed #c9964a;border-radius:10px;padding:4px}
-.grup .tas{width:30px}
-.grup button{margin-left:4px;padding:4px 6px;font-size:11px}
-.ipucu{font-size:12px;text-align:center;color:#cfe6d6;margin:6px 0;min-height:16px}
-.aksiyon{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-#bit{text-align:center;padding:14px;margin-bottom:10px;border-radius:16px;background:linear-gradient(#ffe27a,#f0a81c);color:#3b2406;font-weight:900;font-size:16px}
+.tas{position:relative;width:100%;aspect-ratio:3/4.2;border-radius:5px;background:linear-gradient(#fffdf6,#efe3c0);border-bottom:3px solid #c9b07a;box-shadow:0 2px 3px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#222}
+.tas .n{font-size:clamp(11px,3.6vw,17px);line-height:1}
+.tas .p{width:30%;aspect-ratio:1;border-radius:50%;border:2px solid currentColor;margin-top:2px}
+.tas.k{color:#d6322b}.tas.s{color:#e08d00}.tas.m{color:#1f6fd1}.tas.z{color:#1b1b1b}
+.tas.sahte{color:#1f9a5a;background:linear-gradient(#f3fff7,#cdeed8)}
+.tas.okey::after{content:'';position:absolute;left:10%;right:10%;bottom:-6px;height:4px;border-radius:3px;background:#3fbf5f}
+.tas.secili{transform:translateY(-8px);box-shadow:0 0 0 3px #ffd36b,0 6px 10px rgba(0,0,0,.5);z-index:4}
+.tas.yeni{animation:yeni 1s ease-out}
+@keyframes yeni{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+/* Istaka */
+.rack{position:relative;background:linear-gradient(#b8843f,#8e5d26);border:3px solid #5b3a16;border-radius:12px;padding:8px 6px;box-shadow:inset 0 3px 8px rgba(0,0,0,.4),0 6px 12px rgba(0,0,0,.4)}
+.ray{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;padding:5px 3px;background:linear-gradient(#8a5a26,#a8733a);border-radius:8px;margin-bottom:4px;min-height:58px}
+.ray .hucre{position:relative;aspect-ratio:3/4.2}
+.ray .hucre .tas{position:absolute;inset:0}
+.yanDugme{position:absolute;right:-2px;top:20%;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);padding-left:6px}
+.dizDugme{background:linear-gradient(#ffb457,#e07c18);color:#fff;border:0;border-radius:10px;width:60px;padding:7px 2px;font-size:11px;font-weight:800;box-shadow:0 3px 0 #8a4a0c}
+.eylemler{display:flex;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.ipucu{font-size:12px;text-align:center;color:#d6f2ef;margin:6px 0;min-height:16px}
+#bit{text-align:center;padding:12px;margin:8px 0;border-radius:14px;background:linear-gradient(#ffe27a,#f0a81c);color:#3b2406;font-weight:900}
 #hata{color:#ffb199;font-size:13px;min-height:18px;text-align:center}
 #bilgi{color:#9be36b;font-size:13px;min-height:18px;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
 <div id="app">
-  <h2>🃏 101 Okey</h2>
   <div id="lobi">
+    <h2>🃏 101 Okey</h2>
     <div class="panel">
       <div class="muted">Bu odadaki masalar</div>
       <div id="masalar"></div>
@@ -79,37 +93,40 @@ h2{margin:4px 0 8px;text-align:center;font-size:22px;font-weight:900;color:#ffd5
   </div>
 
   <div id="masa" class="gizle">
+    <div class="ust">
+      <div class="sol"><b id="baslik"></b><div id="tur"></div></div>
+      <div class="gosterge">
+        <div class="mini" id="gostergeTas"></div>
+        <div class="mini" id="okeyTas"></div>
+      </div>
+    </div>
     <div id="bit" class="gizle"></div>
-    <div class="panel">
-      <div id="baslik" style="text-align:center;font-weight:800"></div>
-      <div id="oyuncular" class="oyuncular"></div>
-      <div id="bant" class="bant"></div>
+
+    <div class="masa" id="masaAlan">
+      <div class="durum" id="durum"></div>
+      <div id="koltuklar"></div>
+      <div class="ortaAlan" id="takimlar"></div>
+      <div class="atilanAlan"><div class="mini" id="atilan" onclick="cek('atilan')"></div>Atılan</div>
+      <div class="desteAlan"><div class="yigin" id="yigin" onclick="cek('deste')">?</div><span id="deste">0</span> Deste</div>
     </div>
 
-    <div class="panel">
-      <div class="orta">
-        <div class="kutu"><div class="ad">Gösterge</div><div class="mini" id="gosterge"></div></div>
-        <div class="kutu"><div class="ad">Deste <span id="deste">0</span></div><div class="yigin" id="yigin" onclick="cek('deste')">?</div></div>
-        <div class="kutu"><div class="ad">Atılan</div><div class="mini" id="atilan" onclick="cek('atilan')"></div></div>
+    <div class="rack" id="rackAlan" style="margin-top:8px">
+      <div class="yanDugme">
+        <button class="dizDugme" onclick="diz('seri')">Seri<br>diz</button>
+        <button class="dizDugme" onclick="diz('cift')">Çift<br>diz</button>
       </div>
-      <div class="okey-bilgi" id="okeyBilgi"></div>
+      <div id="ray1" class="ray"></div>
+      <div id="ray2" class="ray"></div>
     </div>
 
-    <div class="panel">
-      <div class="rack" id="rack"></div>
-      <div class="ipucu" id="ipucu"></div>
-      <div class="muted" style="text-align:center;margin-bottom:4px">Masadaki gruplar</div>
-      <div class="gruplar" id="masaGruplar"></div>
-      <div class="muted" style="text-align:center;margin:6px 0 4px">Hazırladığın gruplar</div>
-      <div class="gruplar" id="gruplar"></div>
-      <div class="aksiyon" style="margin-top:8px" id="aksiyon"></div>
-    </div>
+    <div class="ipucu" id="ipucu"></div>
+    <div class="eylemler" id="eylemler"></div>
+    <div class="muted" style="text-align:center;margin:4px 0">Hazırladığın gruplar</div>
+    <div class="eylemler" id="hazir"></div>
 
-    <div class="panel">
-      <div class="aksiyon">
-        <button class="btn ikincil" onclick="lobiyeDon()">← Masalara dön</button>
-        <button class="btn tehlike" onclick="ayrilOyun()">Oyundan ayrıl</button>
-      </div>
+    <div class="eylemler" style="margin-top:10px">
+      <button class="btn ikincil" onclick="lobiyeDon()">← Masalara dön</button>
+      <button class="btn kirmizi" onclick="ayrilOyun()">Oyundan ayrıl</button>
     </div>
   </div>
   <div id="bilgi"></div>
@@ -124,9 +141,12 @@ const odaAl = () => window.ARI_ODA || null;
 
 const SINIF = ['k', 's', 'm', 'z'];          // kırmızı, sarı, mavi, siyah
 const SEMBOL = ['♦', '●', '♣', '♠'];
+const ADIM = 14;                               // yuvalar: 2 sıra x 15
 let masaId = null, masa = null, timer = null, kilit = false;
-let secili = [];        // elde seçilen taşlar (id)
-let grupTaslak = [];    // henüz gönderilmemiş gruplar (id dizileri)
+let secili = [];        // ıstakada seçilen taşlar
+let hazirGrup = [];     // hazırlanan gruplar (seri / takım)
+let hazirCift = [];     // hazırlanan çiftler
+let dizilim = [];       // ıstaka sırası (kullanıcı düzeni)
 let sonTur = null;
 
 const $ = (id) => document.getElementById(id);
@@ -156,46 +176,58 @@ async function tablo(yol) {
 const sahteMi = (id) => id >= 104;
 const renkOf = (id) => Math.floor(id / 26);
 const sayiOf = (id) => (id % 26) % 13 + 1;
-const durumJson = () => (masa && masa.durum_json) ? masa.durum_json : {};
-
-// Okey: gösterge taşının aynı renkteki bir üstü (13 → 1). Okey taşları ve sahte okeyler joker.
+const dj = () => (masa && masa.durum_json) ? masa.durum_json : {};
 function okeyMu(id) {
   if (sahteMi(id)) return true;
-  const d = durumJson();
+  const d = dj();
   if (d.okey_r === undefined || d.okey_s === undefined) return false;
   return renkOf(id) === d.okey_r && sayiOf(id) === d.okey_s;
 }
-
 function tasHtml(id, ek) {
   const cls = (ek || '') + (!sahteMi(id) && okeyMu(id) ? ' okey' : '');
-  if (sahteMi(id)) return '<div class="tas sahte ' + cls + '"><div class="n">★</div><div class="d" style="border-color:transparent"></div></div>';
-  return '<div class="tas ' + SINIF[renkOf(id)] + ' ' + cls + '"><div class="n">' + sayiOf(id) + '</div><div class="d"></div></div>';
+  if (sahteMi(id)) return '<div class="tas sahte ' + cls + '"><div class="n">★</div><div class="p" style="border-color:transparent"></div></div>';
+  return '<div class="tas ' + SINIF[renkOf(id)] + ' ' + cls + '"><div class="n">' + sayiOf(id) + '</div><div class="p"></div></div>';
 }
 
-/* ---------- Grup kuralları (sunucudaki kuralın aynısı) ---------- */
+/* ---------- Kurallar (sunucuyla aynı) ---------- */
 function grupOk(ids) {
   if (ids.length < 3 || ids.length > 13) return false;
-  let k = 0, w = 0;
-  const nums = [], cols = [];
-  ids.forEach((t) => {
-    if (okeyMu(t)) w++;
-    else { k++; nums.push(sayiOf(t)); cols.push(renkOf(t)); }
-  });
+  let k = 0, w = 0; const nums = [], cols = [];
+  ids.forEach((t) => { if (okeyMu(t)) w++; else { k++; nums.push(sayiOf(t)); cols.push(renkOf(t)); } });
   if (k === 0) return true;
   const dn = new Set(nums).size, dc = new Set(cols).size;
-  // aynı sayı, farklı renkler (3-4 taş)
   if (ids.length <= 4 && dn === 1 && dc === k) return true;
-  // aynı renk, ardışık sayılar (boşlukları okey taşları doldurur)
   if (dc === 1 && dn === k) {
     const mn = Math.min(...nums), mx = Math.max(...nums);
     if ((mx - mn + 1) - k <= w) return true;
   }
   return false;
 }
-// El açma puanı: joker, gösterge okeyinin değerini alır
-function grupToplam(ids) {
-  const d = durumJson();
-  return ids.reduce((s, t) => s + (okeyMu(t) ? (d.okey_s || 0) : sayiOf(t)), 0);
+function ciftUyumlu(a, b) {
+  if (okeyMu(a) || okeyMu(b)) return true;
+  return renkOf(a) === renkOf(b) && sayiOf(a) === sayiOf(b);
+}
+function toplam(ids) { const d = dj(); return ids.reduce((s, t) => s + (okeyMu(t) ? (d.okey_s || 0) : sayiOf(t)), 0); }
+// Taşları çiftlere ayırır (geri izlemeli)
+function cifteBul(ids) {
+  if (ids.length % 2) return null;
+  const left = ids.slice(), pairs = [];
+  const rec = () => {
+    if (!left.length) return true;
+    const a = left.shift();
+    for (let j = 0; j < left.length; j++) {
+      if (ciftUyumlu(a, left[j])) {
+        const b = left.splice(j, 1)[0];
+        pairs.push([a, b]);
+        if (rec()) return true;
+        pairs.pop();
+        left.splice(j, 0, b);
+      }
+    }
+    left.unshift(a);
+    return false;
+  };
+  return rec() ? pairs : null;
 }
 
 /* ---------- Lobi ---------- */
@@ -220,10 +252,8 @@ async function lobiYukle() {
 }
 async function masaAc(n) {
   hata('');
-  try {
-    const id = await rpc('masa_ac', { p_oda: odaAl(), p_oyun: 'okey101', p_max: n, p_mod: 'klasik' });
-    await girMasa(id);
-  } catch (e) { hata(e.message); }
+  try { const id = await rpc('masa_ac', { p_oda: odaAl(), p_oyun: 'okey101', p_max: n, p_mod: 'klasik' }); await girMasa(id); }
+  catch (e) { hata(e.message); }
 }
 async function girMasa(id) {
   hata('');
@@ -234,7 +264,7 @@ async function girMasa(id) {
       if (d.durum !== 'bekliyor') throw new Error('Bu masa oynanıyor');
       await rpc('masa_katil', { p_masa: id });
     }
-    masaId = id; secili = []; grupTaslak = []; sonTur = null;
+    masaId = id; secili = []; hazirGrup = []; hazirCift = []; dizilim = []; sonTur = null;
     $('lobi').classList.add('gizle');
     $('masa').classList.remove('gizle');
     await yenile();
@@ -244,7 +274,7 @@ async function girMasa(id) {
 }
 function lobiyeDon() {
   clearInterval(timer); timer = null;
-  masaId = null; masa = null; secili = []; grupTaslak = []; sonTur = null;
+  masaId = null; masa = null; secili = []; hazirGrup = []; hazirCift = []; dizilim = []; sonTur = null;
   $('masa').classList.add('gizle');
   $('lobi').classList.remove('gizle');
   lobiYukle();
@@ -270,101 +300,120 @@ async function yenile() {
 const benimUid = () => cfgAl().uid;
 const benimSira = () => !!masa && masa.durum === 'oynaniyor' && masa.sira_kullanici === benimUid();
 const cekildi = () => !!masa && masa.tur_hareket === true;
-const acildim = () => !!(durumJson().acildi && durumJson().acildi[benimUid()]);
+const acildim = () => !!(dj().acildi && dj().acildi[benimUid()]);
 const elTaslar = () => (masa && masa.el ? masa.el : []);
-// Gruba konmamış taşlar
-const kalanTaslar = () => elTaslar().filter((t) => !grupTaslak.some((g) => g.includes(t)));
+// Hazırlanan gruplarda olmayan ıstaka taşları
+const hazirdeOlan = () => hazirGrup.flat().concat(hazirCift.flat());
+const kalanTaslar = () => elTaslar().filter((t) => !hazirdeOlan().includes(t));
 
 /* ---------- Çizim ---------- */
+// Koltuk konumları: ben altta solda; diğerleri sırayla sol, üst, sağ
+const KONUM = [
+  { x: 18, y: 84 },   // ben
+  { x: 14, y: 46 },   // sol
+  { x: 50, y: 6 },    // üst
+  { x: 86, y: 46 }    // sağ
+];
+
 function render() {
   if (!masa) return;
-  const d = durumJson();
-  // Yeni tur başlayınca seçimleri sıfırla ve bildir
+  const d = dj();
   if (sonTur !== null && d.tur !== undefined && d.tur !== sonTur) {
-    secili = []; grupTaslak = [];
+    secili = []; hazirGrup = []; hazirCift = [];
     bilgi('🔔 Tur ' + d.tur + ' başladı');
   }
   if (d.tur !== undefined) sonTur = d.tur;
-  if (!benimSira() || !cekildi()) { /* grup taslağı sadece tur içinde tutulur */ }
+  $('baslik').textContent = 'Masa #' + masaId;
+  $('tur').textContent = 'Tur ' + (d.tur || 1) + ' · Okey ' + (d.okey_s || '-') + ' ' + (d.okey_r !== undefined ? SEMBOL[d.okey_r] : '');
+  $('gostergeTas').innerHTML = d.gosterge !== undefined ? tasHtml(d.gosterge, '') : '';
+  $('okeyTas').innerHTML = d.okey_s !== undefined ? tasHtml(d.okey_r * 26 + (d.okey_s - 1), '') : '';
 
-  $('baslik').innerHTML = 'Masa #' + masaId + ' · Tur ' + (d.tur || 1);
-
+  // Koltuklar (ben altta solda)
+  const benIdx = masa.oyuncular.findIndex((o) => o.id === benimUid());
+  const sirali = masa.oyuncular.map((_, i) => masa.oyuncular[(benIdx + i) % masa.oyuncular.length]);
   const puan = d.puan || {}, acik = d.acildi || {};
-  $('oyuncular').innerHTML = masa.oyuncular.map((o) => {
+  $('koltuklar').innerHTML = sirali.map((o, i) => {
+    const k = KONUM[i];
+    if (!k) return '';
     const sira = masa.durum === 'oynaniyor' && o.id === masa.sira_kullanici;
-    return '<div class="oy' + (sira ? ' sira' : '') + '"><b>' + esc(o.nickname) + (o.id === benimUid() ? ' (sen)' : '') + '</b>' +
-      '<span>' + (acik[o.id] ? '✅ açtı' : '⏳ açmadı') + ' · ' + (o.el_sayisi || 0) + ' taş · ' + (puan[o.id] || 0) + ' puan</span></div>';
+    return '<div class="koltuk' + (sira ? ' sira' : '') + '" style="left:' + k.x + '%;top:' + k.y + '%">' +
+      '<div class="av">' + esc(String(o.nickname || 'A').charAt(0).toUpperCase()) + '</div>' +
+      '<b>' + esc(o.nickname) + (o.id === benimUid() ? ' (sen)' : '') + '</b>' +
+      '<span>' + (puan[o.id] || 0) + ' puan' + (acik[o.id] ? ' · açtı' : '') + '</span></div>';
   }).join('');
 
+  // Masadaki takımlar
+  const takimlar = d.masa_gruplar || [];
+  const ekleAcik = benimSira() && cekildi() && acildim() && secili.length > 0;
+  $('takimlar').innerHTML = takimlar.length
+    ? takimlar.map((g, i) => '<div class="takim' + (ekleAcik ? ' tikla' : '') + '" onclick="takimTikla(' + i + ')">' +
+        g.map((t) => '<div style="width:24px">' + tasHtml(t, '') + '</div>').join('') + '</div>').join('')
+    : '<div class="muted">Henüz masaya takım konmadı</div>';
+
   $('deste').textContent = masa.deste_sayisi != null ? masa.deste_sayisi : 0;
-  if (d.okey_s !== undefined && d.gosterge !== undefined) {
-    $('okeyBilgi').textContent = 'Gösterge: ' + sayiOf(d.gosterge) + ' ' + SEMBOL[renkOf(d.gosterge)] +
-      '  ·  Okey: ' + d.okey_s + ' ' + SEMBOL[d.okey_r];
-  } else $('okeyBilgi').textContent = '';
-  $('gosterge').innerHTML = d.gosterge !== undefined ? tasHtml(d.gosterge, '') : '';
-
   const at = d.atilan || [];
-  $('atilan').innerHTML = at.length ? tasHtml(at[at.length - 1], '') : '<div class="muted">boş</div>';
+  $('atilan').innerHTML = at.length ? '<div style="width:34px">' + tasHtml(at[at.length - 1], '') + '</div>' : '<div class="muted">boş</div>';
   $('yigin').classList.toggle('cekilebilir', benimSira() && !cekildi());
-  $('atilan').classList.toggle('cekilebilir', benimSira() && !cekildi() && at.length > 0);
+  $('atilan').parentElement.classList.toggle('cekilebilir', benimSira() && !cekildi() && at.length > 0);
 
-  const bant = $('bant');
-  if (masa.durum === 'bekliyor') {
-    bant.className = 'bant';
-    bant.textContent = masa.oyuncular.length < 2 ? 'Başlamak için en az 2 kişi gerekli.' : 'Oyun başlamaya hazır.';
-  } else if (masa.durum === 'oynaniyor') {
-    const s = masa.oyuncular.find((o) => o.id === masa.sira_kullanici);
-    bant.className = 'bant' + (benimSira() ? ' sira' : '');
-    bant.textContent = benimSira()
-      ? (!cekildi() ? 'Sıra sende: desteden ya da atılandan taş çek' : 'Grup yap, eli aç ya da bir taş at')
-      : 'Sıra: ' + (s ? s.nickname : '');
-  }
+  // Durum yazısı
+  let yazi = '';
+  if (masa.durum === 'bekliyor') yazi = masa.oyuncular.length < 2 ? 'En az 2 kişi gerekli' : 'Başlatmak için hazır';
+  else if (masa.durum === 'oynaniyor') {
+    yazi = benimSira() ? (!cekildi() ? 'Sıra sende · taş çek' : 'Grup yap, aç ya da taş at') : 'Sıra: ' + esc((masa.oyuncular.find((o) => o.id === masa.sira_kullanici) || {}).nickname || '');
+  } else yazi = '🏆 Oyun bitti';
+  $('durum').textContent = yazi;
 
-  rackCiz();
-  masaGruplariCiz();
-  aksiyonCiz();
+  istakaCiz();
+  eylemCiz();
 
   const bit = $('bit');
   if (masa.durum === 'bitti') {
     const k = masa.oyuncular.find((o) => o.id === masa.kazanan);
     bit.classList.remove('gizle');
-    bit.innerHTML = '🏆 Oyun bitti. Kazanan: ' + esc(k ? k.nickname : '') +
-      '<div style="font-size:13px;margin-top:4px">+' + masa.odul + ' 🪙 coin</div>';
+    bit.innerHTML = '🏆 Kazanan: ' + esc(k ? k.nickname : '') + '<div style="font-size:13px">+' + masa.odul + ' 🪙</div>';
   } else bit.classList.add('gizle');
 }
 
-function rackCiz() {
-  const kal = kalanTaslar();
-  let h = '';
-  for (let s = 0; s < 2; s++) {
-    h += '<div class="raf">';
-    for (let k = 0; k < 8; k++) {
-      const i = s * 8 + k, t = kal[i];
-      h += '<div class="slot">' +
-        (t !== undefined ? '<div onclick="tasSec(' + t + ')" style="position:absolute;inset:0">' + tasHtml(t, secili.includes(t) ? 'secili' : '') + '</div>' : '') +
-        '</div>';
-    }
-    h += '</div>';
-  }
-  $('rack').innerHTML = h;
-  $('gruplar').innerHTML = grupTaslak.length
-    ? grupTaslak.map((g, i) => '<div class="grup">' + g.map((t) => tasHtml(t, '')).join('') +
-        '<button class="btn ikincil" onclick="grubuBoz(' + i + ')">Boz</button></div>').join('')
-    : '<span class="muted">Henüz grup yok</span>';
+function istakaCiz() {
+  // Sıra: kullanıcının dizilimi; yeni gelen taşlar sona
+  const el = elTaslar();
+  dizilim = dizilim.filter((t) => el.includes(t));
+  el.forEach((t) => { if (!dizilim.includes(t)) dizilim.push(t); });
+  const kal = dizilim.filter((t) => !hazirdeOlan().includes(t));
+  const hazirlar = hazirGrup.flat().concat(hazirCift.flat());
+  // 30 yuva: 2 sıra x 15; önce hazır gruplar (solda), sonra kalanlar
+  const yuva = [];
+  hazirGrup.forEach((g) => g.forEach((t) => yuva.push({ t, tip: 'g' })));
+  hazirCift.forEach((c) => c.forEach((t) => yuva.push({ t, tip: 'c' })));
+  kal.forEach((t) => yuva.push({ t, tip: 'k' }));
+  const yuvalar = [];
+  for (let i = 0; i < 30; i++) yuvalar.push(yuva[i] || null);
+  const r1 = yuvalar.slice(0, 15), r2 = yuvalar.slice(15, 30);
+  const hucre = (x) => {
+    if (!x) return '<div class="hucre"></div>';
+    const sec = secili.includes(x.t) ? ' secili' : '';
+    const dis = x.tip === 'k' ? '' : ' ';
+    return '<div class="hucre" onclick="tasTikla(' + x.t + ',\'' + x.tip + '\')">' + tasHtml(x.t, sec.trim()) + '</div>';
+  };
+  $('ray1').innerHTML = r1.map(hucre).join('');
+  $('ray2').innerHTML = r2.map(hucre).join('');
   $('ipucu').textContent = benimSira() && cekildi()
-    ? 'Taşları seç, en az 3 taşla grup yap. Okey taşları joker olur.'
-    : '';
+    ? 'Taşları seç: 3 taş grup, 2 taş çift. Hazırlanınca düğmeye bas.'
+    : (elTaslar().length ? '' : '');
+  $('hazir').innerHTML = (hazirGrup.length || hazirCift.length)
+    ? hazirGrup.map((g, i) => '<div class="takim">' + g.map((t) => '<div style="width:24px">' + tasHtml(t, '') + '</div>').join('') + '</div>').join('') +
+      hazirCift.map((c) => '<div class="takim" style="background:rgba(255,211,107,.25)">' + c.map((t) => '<div style="width:24px">' + tasHtml(t, '') + '</div>').join('') + '</div>').join('')
+    : '<span class="muted">Henüz hazırlanmış grup yok</span>';
 }
 
-function aksiyonCiz() {
-  const a = $('aksiyon');
+function eylemCiz() {
+  const a = $('eylemler');
   a.innerHTML = '';
-  const ekle = (yazi, fn, ikincil, pasif) => {
+  const ekle = (yazi, fn, ikincil, pasif, sinif) => {
     const b = document.createElement('button');
-    b.className = 'btn' + (ikincil ? ' ikincil' : '');
-    b.textContent = yazi;
-    b.disabled = !!pasif;
-    b.onclick = fn;
+    b.className = 'btn' + (ikincil ? ' ikincil' : '') + (sinif ? ' ' + sinif : '');
+    b.textContent = yazi; b.disabled = !!pasif; b.onclick = fn;
     a.appendChild(b);
   };
   const sahibi = masa.sahip_id === benimUid();
@@ -374,65 +423,64 @@ function aksiyonCiz() {
     return;
   }
   if (masa.durum !== 'oynaniyor' || !benimSira() || !cekildi()) return;
-  if (!acildim()) ekle('El aç (101)', elAc, false, grupTaslak.length === 0);
-  else ekle('Masaya grup koy', masaGrupKoy, false, grupTaslak.length === 0);
+  const acik = acildim();
+  if (!acik) {
+    ekle('Seri aç', seriAc, false, hazirGrup.length === 0 || hazirCift.length > 0);
+    ekle('Çift aç', ciftAc, false, hazirCift.length === 0 || hazirGrup.length > 0);
+  } else {
+    ekle('Taşları işle', taslariIsle, false, hazirGrup.length === 0);
+  }
   ekle('Grup yap', grupYap, true, secili.length < 3);
+  ekle('Çift yap', ciftYap, true, secili.length !== 2);
+  ekle('Geri al', geriAl, true, hazirGrup.length + hazirCift.length === 0);
+  ekle('Geri koy', geriKoy, true, secili.length === 0);
   ekle('Taşı at', at1, false, secili.length !== 1);
-  ekle('Eli bitir', bitir, false, kalanTaslar().length !== 0);
+  ekle('Eli bitir', bitir, false, kalanTaslar().length !== 0 && hazirCift.length === 0);
   const kal = kalanTaslar();
   const ciftOlabilir = secili.length === 1 && kal.length >= 3 && kal.length % 2 === 1 &&
     cifteBul(kal.filter((x) => x !== secili[0])) !== null;
   ekle('Çiftle bitir', ciftBitir, false, !ciftOlabilir);
 }
 
-// Masadaki gruplar; açtıysan seçtiğin taşları bir gruba "＋ ekle" ile ekleyebilirsin
-function masaGruplariCiz() {
-  const gr = durumJson().masa_gruplar || [];
-  const ekleAcik = benimSira() && cekildi() && acildim() && secili.length > 0;
-  $('masaGruplar').innerHTML = gr.length
-    ? gr.map((g, i) => '<div class="grup">' + g.map((t) => tasHtml(t, '')).join('') +
-        (ekleAcik ? '<button class="btn" onclick="masaEkle(' + i + ')">＋ ekle</button>' : '') + '</div>').join('')
-    : '<span class="muted">Henüz masaya grup konmadı</span>';
+/* ---------- Etkileşim ---------- */
+function tasTikla(t, tip) {
+  if (!masa) return;
+  if (!benimSira()) { bilgi('Sıra sende değil'); return; }
+  if (!cekildi()) { bilgi('Önce desteden ya da atılandan taş çek'); return; }
+  if (tip !== 'k') {
+    // hazırlanmış taşa dokununca hazırlıktan geri alınır
+    hazirGrup = hazirGrup.map((g) => g.filter((x) => x !== t)).filter((g) => g.length);
+    hazirCift = hazirCift.map((c) => c.filter((x) => x !== t)).filter((c) => c.length);
+    secili = secili.filter((x) => x !== t);
+    render();
+    return;
+  }
+  secili = secili.includes(t) ? secili.filter((x) => x !== t) : secili.concat([t]);
+  render();
 }
-
-// İki taş çift olur mu? Aynı renk+sayı ya da biri joker
-function ciftUyumlu(a, b) {
-  if (okeyMu(a) || okeyMu(b)) return true;
-  return renkOf(a) === renkOf(b) && sayiOf(a) === sayiOf(b);
+function grupYap() {
+  if (secili.length < 3) { hata('Grup için en az 3 taş seç'); return; }
+  if (!grupOk(secili)) { hata('Bu taşlar geçerli bir grup değil'); return; }
+  hazirGrup.push(secili.slice()); secili = []; hata(''); render();
 }
-// Taşları çiftlere ayırmayı dener (geri izlemeli). Bulamazsa null.
-function cifteBul(ids) {
-  if (ids.length % 2) return null;
-  const left = ids.slice(), pairs = [];
-  const rec = () => {
-    if (!left.length) return true;
-    const a = left.shift();
-    for (let j = 0; j < left.length; j++) {
-      if (ciftUyumlu(a, left[j])) {
-        const b = left.splice(j, 1)[0];
-        pairs.push([a, b]);
-        if (rec()) return true;
-        pairs.pop();
-        left.splice(j, 0, b);
-      }
-    }
-    left.unshift(a);
-    return false;
-  };
-  return rec() ? pairs : null;
+function ciftYap() {
+  if (secili.length !== 2) { hata('Çift için 2 taş seç'); return; }
+  if (!ciftUyumlu(secili[0], secili[1])) { hata('Bu iki taş çift değil'); return; }
+  hazirCift.push(secili.slice()); secili = []; hata(''); render();
 }
-
-function masaGrupKoy() {
-  if (grupTaslak.length === 0) { hata('Önce masaya koyacağın grupları yap'); return; }
-  hata('');
-  islem(async () => {
-    const r = await rpc('okey101_masa_grup', { p_masa: masaId, p_gruplar: grupTaslak });
-    grupTaslak = []; secili = [];
-    if (r && r.tur) bilgi('🔔 Tur bitti, yeni tur ' + r.tur);
-  });
+function geriAl() {
+  if (hazirCift.length) hazirCift.pop(); else hazirGrup.pop();
+  render();
 }
-function masaEkle(i) {
-  if (!secili.length) { hata('Önce eklemek istediğin taşları seç'); return; }
+function geriKoy() { secili = []; render(); }
+function diz(tip) {
+  const el = dizilim.slice();
+  if (tip === 'seri') el.sort((a, b) => renkOf(a) - renkOf(b) || sayiOf(a) - sayiOf(b) || a - b);
+  else el.sort((a, b) => sayiOf(a) - sayiOf(b) || renkOf(a) - renkOf(b) || a - b);
+  dizilim = el; render();
+}
+function takimTikla(i) {
+  if (!secili.length) return;
   const taslar = secili.slice();
   hata('');
   islem(async () => {
@@ -440,36 +488,6 @@ function masaEkle(i) {
     secili = [];
   });
 }
-function ciftBitir() {
-  if (secili.length !== 1) { hata('Atacağın taşı seç'); return; }
-  const at = secili[0];
-  const cift = cifteBul(kalanTaslar().filter((x) => x !== at));
-  if (!cift) { hata('Bu taşlar çift olarak dizilemiyor'); return; }
-  hata('');
-  islem(async () => {
-    const r = await rpc('okey101_bitir_cift', { p_masa: masaId, p_ciftler: cift, p_at: at });
-    if (r && r.bitti) bilgi('🏆 Çiftli bitirme! Oyun bitti.');
-    else if (r && r.tur) bilgi('🔔 Çiftli bitirme (2 katı ceza). Yeni tur ' + r.tur);
-    grupTaslak = []; secili = [];
-  });
-}
-
-/* ---------- Etkileşim ---------- */
-function tasSec(t) {
-  if (!benimSira()) { bilgi('Sıra sende değil'); return; }
-  if (!cekildi()) { bilgi('Önce desteden ya da atılandan taş çek'); return; }
-  secili = secili.includes(t) ? secili.filter((x) => x !== t) : secili.concat([t]);
-  render();
-}
-function grupYap() {
-  if (secili.length < 3) { hata('Grup için en az 3 taş seç'); return; }
-  if (!grupOk(secili)) { hata('Bu taşlar geçerli bir grup değil (aynı sayı farklı renk ya da aynı renk ardışık)'); return; }
-  grupTaslak.push(secili.slice());
-  secili = [];
-  hata('');
-  render();
-}
-function grubuBoz(i) { grupTaslak.splice(i, 1); render(); }
 
 async function islem(fn) {
   if (kilit) return;
@@ -481,21 +499,39 @@ async function islem(fn) {
 function cek(kaynak) {
   if (!benimSira()) { bilgi('Sıra sende değil'); return; }
   if (cekildi()) { bilgi('Bu tur zaten taş çektin'); return; }
-  secili = []; grupTaslak = []; hata('');
+  secili = []; hata('');
   islem(() => rpc('okey101_cek', { p_masa: masaId, p_kaynak: kaynak }));
 }
 const baslat = () => islem(() => rpc('okey101_baslat', { p_masa: masaId }));
 const ayril = () => islem(() => rpc('masa_ayril', { p_masa: masaId }).then(() => lobiyeDon()));
 
-function elAc() {
-  if (grupTaslak.length === 0) { hata('Önce grupları yap'); return; }
-  const toplam = grupTaslak.reduce((s, g) => s + grupToplam(g), 0);
-  if (toplam < 101) { hata('El açmak için en az 101 puan lazım (şu an ' + toplam + ')'); return; }
+function seriAc() {
+  const toplamP = hazirGrup.reduce((s, g) => s + toplam(g), 0);
+  if (toplamP < 101) { hata('Seri ile açmak için en az 101 puan lazım (şu an ' + toplamP + ')'); return; }
   hata('');
   islem(async () => {
-    const r = await rpc('okey101_ac', { p_masa: masaId, p_gruplar: grupTaslak });
-    if (r && r.bitti === false) bilgi('✅ Eli açtın (' + r.puan + ' puan)');
-    grupTaslak = []; secili = [];
+    const r = await rpc('okey101_ac', { p_masa: masaId, p_gruplar: hazirGrup });
+    hazirGrup = []; secili = [];
+    if (r && r.ok) bilgi('✅ Seri ile açtın (' + r.puan + ' puan)');
+  });
+}
+function ciftAc() {
+  const toplamP = hazirCift.reduce((s, c) => s + toplam(c), 0);
+  if (toplamP < 101) { hata('Çift ile açmak için en az 101 puan lazım (şu an ' + toplamP + ')'); return; }
+  hata('');
+  islem(async () => {
+    const r = await rpc('okey101_ac_cift', { p_masa: masaId, p_ciftler: hazirCift });
+    hazirCift = []; secili = [];
+    if (r && r.ok) bilgi('✅ Çift ile açtın (' + r.puan + ' puan)');
+  });
+}
+function taslariIsle() {
+  if (!hazirGrup.length) { hata('Önce işleyeceğin grupları hazırla'); return; }
+  hata('');
+  islem(async () => {
+    const r = await rpc('okey101_masa_grup', { p_masa: masaId, p_gruplar: hazirGrup });
+    hazirGrup = []; secili = [];
+    if (r && r.tur) bilgi('🔔 Tur bitti, yeni tur ' + r.tur);
   });
 }
 function at1() {
@@ -504,18 +540,29 @@ function at1() {
   hata('');
   islem(async () => {
     await rpc('okey101_at', { p_masa: masaId, p_tas: t });
-    secili = []; grupTaslak = [];
+    secili = []; hazirGrup = []; hazirCift = [];
   });
 }
 function bitir() {
   if (kalanTaslar().length) { hata('Tüm taşlar gruplarda olmalı'); return; }
-  if (grupTaslak.some((g) => !grupOk(g))) { hata('Bir grup geçersiz'); return; }
+  if (hazirGrup.some((g) => !grupOk(g))) { hata('Bir grup geçersiz'); return; }
   hata('');
   islem(async () => {
-    const r = await rpc('okey101_bitir', { p_masa: masaId, p_gruplar: grupTaslak });
-    if (r && r.bitti) bilgi('🏆 Oyun bitti!');
-    else if (r && r.tur) bilgi('🔔 Tur bitti, yeni tur ' + r.tur);
-    grupTaslak = []; secili = [];
+    const r = await rpc('okey101_bitir', { p_masa: masaId, p_gruplar: hazirGrup });
+    if (r && r.bitti) bilgi('🏆 Oyun bitti!'); else if (r && r.tur) bilgi('🔔 Tur bitti, yeni tur ' + r.tur);
+    hazirGrup = []; secili = [];
+  });
+}
+function ciftBitir() {
+  if (secili.length !== 1) { hata('Atacağın taşı seç'); return; }
+  const at = secili[0];
+  const cift = cifteBul(kalanTaslar().filter((x) => x !== at));
+  if (!cift) { hata('Bu taşlar çift olarak dizilemiyor'); return; }
+  hata('');
+  islem(async () => {
+    const r = await rpc('okey101_bitir_cift', { p_masa: masaId, p_ciftler: cift, p_at: at });
+    if (r && r.bitti) bilgi('🏆 Çiftli bitirme! Oyun bitti.'); else if (r && r.tur) bilgi('🔔 Çiftli bitirme (2 katı ceza). Yeni tur ' + r.tur);
+    hazirGrup = []; hazirCift = []; secili = [];
   });
 }
 
