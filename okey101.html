@@ -426,7 +426,7 @@ function yuvaSayisiniAyarla(gerekli) {
   while (slots.length < hedef) slots.push(null);
 }
 
-// Elde kaç seri var? Aynı renk ardışık en az 3 taş; tekrar eden taş yeni seri başlatır, joker sayılmaz
+// Serilerin toplamı: aynı renk ardışık en az 3 taşlık serilerdeki taş sayılarının toplamı (6+7+8+9 = 30). Joker sayılmaz.
 function seriSayisi() {
   const el = slots.filter((x) => x !== null && !okeyMu(x));
   let n = 0;
@@ -435,9 +435,9 @@ function seriSayisi() {
     let blok = [];
     liste.forEach((x) => {
       if (blok.length && sayiOf(x) === sayiOf(blok[blok.length - 1]) + 1) blok.push(x);
-      else { if (blok.length >= 3) n++; blok = [x]; }
+      else { if (blok.length >= 3) n += blok.reduce((s, y) => s + sayiOf(y), 0); blok = [x]; }
     });
-    if (blok.length >= 3) n++;
+    if (blok.length >= 3) n += blok.reduce((s, y) => s + sayiOf(y), 0);
   }
   return n;
 }
@@ -458,8 +458,8 @@ function istakaCiz() {
   }
   if (!suruklemede) $('rackIc').innerHTML = h;
   const sn = seriSayisi();
-  $('seriBtn').textContent = 'Seri diz (' + sn + ' seri)';
-  $('ipucu').innerHTML = '<b>Elindeki seri sayısı: ' + sn + '</b>' + (benimSira() && cekildi()
+  $('seriBtn').textContent = 'Seri diz (toplam ' + sn + ')';
+  $('ipucu').innerHTML = '<b>Serilerin toplamı: ' + sn + '</b>' + (benimSira() && cekildi()
     ? ' · Taşı basılı tutup istediğin boş yuvaya sürükle.' : '');
   $('hazir').innerHTML = (hazirGrup.length || hazirCift.length)
     ? hazirGrup.map((g) => '<div class="takim">' + g.map((x) => '<div style="width:24px">' + tasHtml(x, '') + '</div>').join('') + '</div>').join('') +
