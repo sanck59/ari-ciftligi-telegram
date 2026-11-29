@@ -85,6 +85,10 @@ h2{margin:6px 0 10px;text-align:center;font-size:20px;color:#ffd36b}
       <div id="masalar"></div>
       <button class="btn ikincil" onclick="lobiYukle()">↻ Yenile</button>
       <div style="margin-top:8px">
+        <button class="btn modBtn" data-m="katlamasiz" onclick="modSec('katlamasiz')">Katlamasız</button>
+        <button class="btn ikincil modBtn" data-m="katlamali" onclick="modSec('katlamali')">Katlamalı</button>
+      </div>
+      <div style="margin-top:8px">
         <button class="btn" onclick="masaAc(2)">2 kişilik aç</button>
         <button class="btn" onclick="masaAc(3)">3 kişilik aç</button>
         <button class="btn" onclick="masaAc(4)">4 kişilik aç</button>
@@ -143,6 +147,7 @@ const SINIF = ['k', 's', 'm', 'z'];          // kırmızı, sarı, mavi, siyah
 const SEMBOL = ['♦', '●', '♣', '♠'];
 const ADIM = 14;                               // yuvalar: 2 sıra x 15
 let masaId = null, masa = null, timer = null, kilit = false;
+let mod = 'katlamasiz';
 let secili = [];        // ıstakada seçilen taşlar
 let hazirGrup = [];     // hazırlanan gruplar (seri / takım)
 let hazirCift = [];     // hazırlanan çiftler
@@ -250,9 +255,13 @@ async function lobiYukle() {
     return '<div class="satir"><div class="grow">🃏 Masa #' + m.id + '<div class="muted">' + etiket + '</div></div>' + buton + '</div>';
   }).join('');
 }
+function modSec(m) {
+  mod = m;
+  document.querySelectorAll('.modBtn').forEach((b) => b.className = 'btn' + (b.dataset.m === m ? '' : ' ikincil') + ' modBtn');
+}
 async function masaAc(n) {
   hata('');
-  try { const id = await rpc('masa_ac', { p_oda: odaAl(), p_oyun: 'okey101', p_max: n, p_mod: 'klasik' }); await girMasa(id); }
+  try { const id = await rpc('masa_ac', { p_oda: odaAl(), p_oyun: 'okey101', p_max: n, p_mod: mod }); await girMasa(id); }
   catch (e) { hata(e.message); }
 }
 async function girMasa(id) {
@@ -344,11 +353,14 @@ function render() {
 
   // Masadaki takımlar
   const takimlar = d.masa_gruplar || [];
+  const ciftler = d.masa_ciftler || [];
   const ekleAcik = benimSira() && cekildi() && acildim() && secili.length > 0;
-  $('takimlar').innerHTML = takimlar.length
-    ? takimlar.map((g, i) => '<div class="takim' + (ekleAcik ? ' tikla' : '') + '" onclick="takimTikla(' + i + ')">' +
-        g.map((t) => '<div style="width:24px">' + tasHtml(t, '') + '</div>').join('') + '</div>').join('')
-    : '<div class="muted">Henüz masaya takım konmadı</div>';
+  const ciftAcik = benimSira() && cekildi() && acildim() && hazirCift.length > 0;
+  let th = takimlar.map((g, i) => '<div class="takim' + (ekleAcik ? ' tikla' : '') + '" onclick="takimTikla(' + i + ')">' +
+        g.map((t) => '<div style="width:24px">' + tasHtml(t, '') + '</div>').join('') + '</div>').join('');
+  th += ciftler.map((grup, i) => '<div class="takim' + (ciftAcik ? ' tikla' : '') + '" style="background:rgba(255,211,107,.22)" onclick="ciftTikla(' + i + ')">' +
+        grup.map((c) => c.map((t) => '<div style="width:24px">' + tasHtml(t, '') + '</div>').join('') + '<span style="width:4px"></span>').join('') + '</div>').join('');
+  $('takimlar').innerHTML = th || '<div class="muted">Henüz masaya takım konmadı</div>';
 
   $('deste').textContent = masa.deste_sayisi != null ? masa.deste_sayisi : 0;
   const at = d.atilan || [];
@@ -422,11 +434,15 @@ function eylemCiz() {
     ekle(sahibi ? 'Masayı kapat' : 'Masadan ayrıl', ayril, true);
     return;
   }
-  if (masa.durum !== 'oynaniyor' || !benimSira() || !cekildi()) return;
+  if (masa.durum !== 'oynaniyor' || !benimSira()) return;
+  if (!cekildi()) {
+    if (dj().mod === 'katlamali') ekle('Katla', katla, false, false, 'kirmizi');
+    return;
+  }
   const acik = acildim();
   if (!acik) {
     ekle('Seri aç', seriAc, false, hazirGrup.length === 0 || hazirCift.length > 0);
-    ekle('Çift aç', ciftAc, false, hazirCift.length === 0 || hazirGrup.length > 0);
+    ekle('Çift aç', ciftAc, false, hazirCift.length < 5 || hazirGrup.length > 0);
   } else {
     ekle('Taşları işle', taslariIsle, false, hazirGrup.length === 0);
   }
@@ -479,6 +495,25 @@ function diz(tip) {
   else el.sort((a, b) => sayiOf(a) - sayiOf(b) || renkOf(a) - renkOf(b) || a - b);
   dizilim = el; render();
 }
+function ciftTikla(i) {
+  if (!hazirCift.length) return;
+  const cifts = hazirCift.slice();
+  hata('');
+  islem(async () => {
+    const r = await rpc('okey101_masa_cift', { p_masa: masaId, p_idx: i, p_ciftler: cifts });
+    hazirCift = []; secili = [];
+    if (r && r.tur) bilgi('🔔 Tur bitti, yeni tur ' + r.tur);
+  });
+}
+function katla() {
+  if (!confirm('Katlamak istiyor musun? Bu el için katlama cezası alırsın.')) return;
+  hata('');
+  islem(async () => {
+    const r = await rpc('okey101_katla', { p_masa: masaId });
+    if (r && r.bitti === false) bilgi('🃏 Katladın, sıra diğerine geçti');
+    else if (r && r.tur) bilgi('🔔 Tur bitti, yeni tur ' + r.tur);
+  });
+}
 function takimTikla(i) {
   if (!secili.length) return;
   const taslar = secili.slice();
@@ -516,8 +551,7 @@ function seriAc() {
   });
 }
 function ciftAc() {
-  const toplamP = hazirCift.reduce((s, c) => s + toplam(c), 0);
-  if (toplamP < 101) { hata('Çift ile açmak için en az 101 puan lazım (şu an ' + toplamP + ')'); return; }
+  if (hazirCift.length < 5) { hata('Çiftle açmak için en az 5 çift lazım (şu an ' + hazirCift.length + ')'); return; }
   hata('');
   islem(async () => {
     const r = await rpc('okey101_ac_cift', { p_masa: masaId, p_ciftler: hazirCift });
