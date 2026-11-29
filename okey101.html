@@ -256,8 +256,14 @@ async function lobiYukle() {
     const etiket = m.durum === 'bekliyor' ? (n + '/' + m.max_oyuncu + ' bekliyor') : 'Oynanıyor';
     const bosYok = !icinde && (m.durum === 'oynaniyor' || n >= m.max_oyuncu);
     const buton = bosYok ? '' : '<button class="btn" onclick="girMasa(' + m.id + ')">' + (icinde ? 'Aç' : 'Katıl') + '</button>';
-    return '<div class="satir"><div class="grow">🃏 Masa #' + m.id + '<div class="muted">' + etiket + '</div></div>' + buton + '</div>';
+    const kapat = m.sahip_id === cfgAl().uid ? '<button class="btn kirmizi" onclick="masaKapat(' + m.id + ')">Kapat</button>' : '';
+    return '<div class="satir"><div class="grow">🃏 Masa #' + m.id + '<div class="muted">' + etiket + '</div></div>' + buton + kapat + '</div>';
   }).join('');
+}
+async function masaKapat(id) {
+  hata('');
+  try { await rpc('masa_ayril', { p_masa: id }); bilgi('Masa kapatıldı'); lobiyeDon(); }
+  catch (e) { hata(e.message); }
 }
 function modSec(m) {
   mod = m;
@@ -265,7 +271,11 @@ function modSec(m) {
 }
 async function masaAc(n) {
   hata('');
-  try { const id = await rpc('masa_ac', { p_oda: odaAl(), p_oyun: 'okey101', p_max: n, p_mod: mod }); await girMasa(id); }
+  try {
+    const id = await rpc('masa_ac', { p_oda: odaAl(), p_oyun: 'okey101', p_max: n, p_mod: 'klasik' });
+    await rpc('okey101_mod_ayarla', { p_masa: id, p_mod: mod });
+    await girMasa(id);
+  }
   catch (e) { hata(e.message); }
 }
 async function girMasa(id) {
@@ -294,12 +304,11 @@ function lobiyeDon() {
 }
 async function ayrilOyun() {
   if (!masaId) return;
-  const simdi = Date.now();
-  if (!ayrilOyun._t || simdi - ayrilOyun._t > 4000) { ayrilOyun._t = simdi; bilgi('Ayrılmak için bir kez daha dokun'); return; }
-  ayrilOyun._t = 0;
+  hata('');
   try {
-    const s = await rpc('masa_oyun_ortasi_ayril', { p_masa: masaId });
-    if (s && s.bitti) bilgi(s.kazanan ? 'Masa bitti, rakip ayrıldı.' : 'Masa kapandı.'); else bilgi('Masadan ayrıldın');
+    try { await rpc('masa_oyun_ortasi_ayril', { p_masa: masaId }); }
+    catch (e1) { await rpc('masa_ayril', { p_masa: masaId }); }
+    bilgi('Masadan ayrıldın');
     lobiyeDon();
   } catch (e) { hata(e.message); }
 }
@@ -413,6 +422,21 @@ function yuvaSayisiniAyarla(gerekli) {
   while (slots.length < hedef) slots.push(null);
 }
 
+// Elde kaç seri var? (aynı renk, ardışık en az 3 taş; joker sayılmaz)
+function seriSayisi() {
+  const el = slots.filter((x) => x !== null && !okeyMu(x));
+  let n = 0;
+  for (let c = 0; c < 4; c++) {
+    const sayilar = [...new Set(el.filter((x) => renkOf(x) === c).map(sayiOf))].sort((a, b) => a - b);
+    let uz = 0;
+    sayilar.forEach((s, i) => {
+      if (i > 0 && s === sayilar[i - 1] + 1) uz++;
+      else { if (uz >= 2) n++; uz = 0; }
+    });
+    if (uz >= 2) n++;
+  }
+  return n;
+}
 function istakaCiz() {
   slotlariEsitle();
   const hazir = hazirdeOlan();
@@ -429,9 +453,9 @@ function istakaCiz() {
     h += '</div>';
   }
   if (!suruklemede) $('rackIc').innerHTML = h;
-  $('ipucu').textContent = benimSira() && cekildi()
-    ? 'Taşı basılı tutup istediğin boş yuvaya sürükle. Seçmek için dokun.'
-    : '';
+  $('ipucu').textContent = 'Seri sayısı: ' + seriSayisi() + '  ·  ' + (benimSira() && cekildi()
+    ? 'Taşı basılı tutup istediğin boş yuvaya sürükle.'
+    : '');
   $('hazir').innerHTML = (hazirGrup.length || hazirCift.length)
     ? hazirGrup.map((g) => '<div class="takim">' + g.map((x) => '<div style="width:24px">' + tasHtml(x, '') + '</div>').join('') + '</div>').join('') +
       hazirCift.map((c) => '<div class="takim" style="background:rgba(255,211,107,.25)">' + c.map((x) => '<div style="width:24px">' + tasHtml(x, '') + '</div>').join('') + '</div>').join('')
@@ -643,8 +667,11 @@ function ciftTikla(i) {
     if (r && r.tur) bilgi('🔔 Tur bitti, yeni tur ' + r.tur);
   });
 }
+let katlaZaman = 0;
 function katla() {
-  if (!confirm('Katlamak istiyor musun? Bu el için katlama cezası alırsın.')) return;
+  const simdi = Date.now();
+  if (simdi - katlaZaman > 4000) { katlaZaman = simdi; bilgi('Katlamak için bir kez daha dokun (20 puan ceza)'); return; }
+  katlaZaman = 0;
   hata('');
   islem(async () => {
     const r = await rpc('okey101_katla', { p_masa: masaId });
