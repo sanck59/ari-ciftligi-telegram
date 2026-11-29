@@ -120,7 +120,7 @@ h2{margin:6px 0 10px;text-align:center;font-size:20px;color:#ffd36b}
     </div>
 
     <div class="dizRow">
-      <button class="btn ikincil" onclick="diz('seri')">Seri diz</button>
+      <button class="btn ikincil" id="seriBtn" onclick="diz('seri')">Seri diz</button>
       <button class="btn ikincil" onclick="diz('cift')">Çift diz</button>
     </div>
     <div class="rack" id="rackAlan">
@@ -256,13 +256,13 @@ async function lobiYukle() {
     const etiket = m.durum === 'bekliyor' ? (n + '/' + m.max_oyuncu + ' bekliyor') : 'Oynanıyor';
     const bosYok = !icinde && (m.durum === 'oynaniyor' || n >= m.max_oyuncu);
     const buton = bosYok ? '' : '<button class="btn" onclick="girMasa(' + m.id + ')">' + (icinde ? 'Aç' : 'Katıl') + '</button>';
-    const kapat = m.sahip_id === cfgAl().uid ? '<button class="btn kirmizi" onclick="masaKapat(' + m.id + ')">Kapat</button>' : '';
+    const kapat = '<button class="btn kirmizi" onclick="masaKapat(' + m.id + ')">Kapat</button>';
     return '<div class="satir"><div class="grow">🃏 Masa #' + m.id + '<div class="muted">' + etiket + '</div></div>' + buton + kapat + '</div>';
   }).join('');
 }
 async function masaKapat(id) {
   hata('');
-  try { await rpc('masa_ayril', { p_masa: id }); bilgi('Masa kapatıldı'); lobiyeDon(); }
+  try { await rpc('okey101_kapat', { p_masa: id }); bilgi('Masa kapatıldı'); lobiyeDon(); }
   catch (e) { hata(e.message); }
 }
 function modSec(m) {
@@ -306,8 +306,12 @@ async function ayrilOyun() {
   if (!masaId) return;
   hata('');
   try {
-    try { await rpc('masa_oyun_ortasi_ayril', { p_masa: masaId }); }
-    catch (e1) { await rpc('masa_ayril', { p_masa: masaId }); }
+    if (masa && masa.durum === 'oynaniyor') {
+      await rpc('okey101_ayril', { p_masa: masaId });
+    } else {
+      try { await rpc('masa_oyun_ortasi_ayril', { p_masa: masaId }); }
+      catch (e1) { await rpc('masa_ayril', { p_masa: masaId }); }
+    }
     bilgi('Masadan ayrıldın');
     lobiyeDon();
   } catch (e) { hata(e.message); }
@@ -422,18 +426,18 @@ function yuvaSayisiniAyarla(gerekli) {
   while (slots.length < hedef) slots.push(null);
 }
 
-// Elde kaç seri var? (aynı renk, ardışık en az 3 taş; joker sayılmaz)
+// Elde kaç seri var? Aynı renk ardışık en az 3 taş; tekrar eden taş yeni seri başlatır, joker sayılmaz
 function seriSayisi() {
   const el = slots.filter((x) => x !== null && !okeyMu(x));
   let n = 0;
   for (let c = 0; c < 4; c++) {
-    const sayilar = [...new Set(el.filter((x) => renkOf(x) === c).map(sayiOf))].sort((a, b) => a - b);
-    let uz = 0;
-    sayilar.forEach((s, i) => {
-      if (i > 0 && s === sayilar[i - 1] + 1) uz++;
-      else { if (uz >= 2) n++; uz = 0; }
+    const liste = el.filter((x) => renkOf(x) === c).sort((a, b) => sayiOf(a) - sayiOf(b) || a - b);
+    let blok = [];
+    liste.forEach((x) => {
+      if (blok.length && sayiOf(x) === sayiOf(blok[blok.length - 1]) + 1) blok.push(x);
+      else { if (blok.length >= 3) n++; blok = [x]; }
     });
-    if (uz >= 2) n++;
+    if (blok.length >= 3) n++;
   }
   return n;
 }
@@ -453,9 +457,10 @@ function istakaCiz() {
     h += '</div>';
   }
   if (!suruklemede) $('rackIc').innerHTML = h;
-  $('ipucu').textContent = 'Seri sayısı: ' + seriSayisi() + '  ·  ' + (benimSira() && cekildi()
-    ? 'Taşı basılı tutup istediğin boş yuvaya sürükle.'
-    : '');
+  const sn = seriSayisi();
+  $('seriBtn').textContent = 'Seri diz (' + sn + ' seri)';
+  $('ipucu').innerHTML = '<b>Elindeki seri sayısı: ' + sn + '</b>' + (benimSira() && cekildi()
+    ? ' · Taşı basılı tutup istediğin boş yuvaya sürükle.' : '');
   $('hazir').innerHTML = (hazirGrup.length || hazirCift.length)
     ? hazirGrup.map((g) => '<div class="takim">' + g.map((x) => '<div style="width:24px">' + tasHtml(x, '') + '</div>').join('') + '</div>').join('') +
       hazirCift.map((c) => '<div class="takim" style="background:rgba(255,211,107,.25)">' + c.map((x) => '<div style="width:24px">' + tasHtml(x, '') + '</div>').join('') + '</div>').join('')
