@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Altın Çiftlik</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;min-height:100%;color:#fff3d6;font-family:-apple-system,Roboto,Arial,sans-serif;background:#2b4a1f}
@@ -228,24 +229,25 @@ function gorevCiz() {
 }
 
 function binaCiz() {
-  const sahip = durum.binalar || [];
-  const kumes = sahip.find((b) => b.kod === 'kumes');
-  const kuyu = sahip.find((b) => b.kod === 'kuyu');
-  let h = '';
-  if (kumes) {
-    h += '<div class="satir"><div class="grow"><b>🐔 Tavuk kümesi</b><div class="muted">3 tavuk · yumurta: ' + (kumes.stok || 0) + ' hazır</div></div>' +
-      '<button class="btn yesil" ' + ((kumes.stok || 0) > 0 ? '' : 'disabled') + ' onclick="yumurtaTopla()">Topla</button></div>';
-  } else {
-    h += '<div class="satir"><div class="grow"><b>🐔 Tavuk kümesi</b><div class="muted">300 🪙 · seviye 2</div></div>' +
-      '<button class="btn" onclick="binaYap(\'kumes\')">Yap</button></div>';
-  }
-  if (kuyu) {
-    h += '<div class="satir"><div class="grow"><b>🪣 Kuyu</b><div class="muted">Ekinler %25 daha hızlı olgunlaşır</div></div><span>✅</span></div>';
-  } else {
-    h += '<div class="satir"><div class="grow"><b>🪣 Kuyu</b><div class="muted">200 🪙 · seviye 1 · ekinler %25 hızlı</div></div>' +
-      '<button class="btn" onclick="binaYap(\'kuyu\')">Yap</button></div>';
-  }
-  $('binaPanel').innerHTML = h;
+  const tanim = durum.binaTanimlar || [];
+  const sahipler = durum.binalar || [];
+  if (!tanim.length) { $('binaPanel').innerHTML = '<div class="muted">Binalar yükleniyor…</div>'; return; }
+  $('binaPanel').innerHTML = tanim.map((b) => {
+    const sahip = sahipler.find((x) => x.kod === b.kod);
+    if (sahip) {
+      const uret = sahip.uretici
+        ? '<div class="muted">' + (sahip.stok || 0) + ' / ' + sahip.max + ' hazır</div>' : '';
+      const dugme = sahip.uretici
+        ? '<button class="btn yesil" ' + ((sahip.stok || 0) > 0 ? '' : 'disabled') + ' onclick="uretTopla(\'' + b.kod + '\')">Topla</button>'
+        : '<span>✅</span>';
+      return '<div class="satir"><div style="font-size:24px">' + b.emoji + '</div><div class="grow"><b>' + esc(b.ad) + '</b>' + uret + '</div>' + dugme + '</div>';
+    }
+    const kilit = b.seviye > durum.seviye;
+    const yetmiyor = b.fiyat > durum.altin;
+    return '<div class="satir' + (kilit ? ' kilit' : '') + '"><div style="font-size:24px">' + b.emoji + '</div><div class="grow"><b>' + esc(b.ad) + '</b>' +
+      '<div class="muted">' + b.fiyat + ' 🪙 · seviye ' + b.seviye + (b.uretici ? ' · üretir' : '') + '</div></div>' +
+      '<button class="btn" ' + ((kilit || yetmiyor) ? 'disabled' : '') + ' onclick="binaYap(\'' + b.kod + '\')">Yap</button></div>';
+  }).join('');
 }
 
 function envCiz() {
@@ -285,7 +287,7 @@ const ekimYap = (kod) => { sheetKapat(); islem(() => rpc('ciftlik_ek', { p_slot:
 const hasatEt = (slot) => islem(() => rpc('ciftlik_hasat', { p_slot: slot }), () => '🧺 Hasat edildi');
 const sat = (urun, adet) => islem(() => rpc('ciftlik_sat', { p_urun: urun, p_adet: adet }), (r) => '💰 +' + r.kazanc + ' 🪙');
 const binaYap = (kod) => islem(() => rpc('ciftlik_bina_yap', { p_kod: kod }), () => '🏗️ Bina yapıldı');
-const yumurtaTopla = () => islem(() => rpc('ciftlik_yumurta_topla', {}), (r) => '🥚 ' + r.adet + ' yumurta toplandı');
+const uretTopla = (kod) => islem(() => rpc('ciftlik_uret_topla', { p_kod: kod }), (r) => '📦 ' + r.adet + ' ' + r.urun + ' toplandı');
 const gorevAl = () => islem(() => rpc('ciftlik_gorev_al', {}), (r) => '🏆 +' + r.odul + ' 🪙');
 
 /* ---------- Pazar ---------- */
@@ -345,6 +347,25 @@ function takasKabul(id) { islem(() => rpc('ciftlik_takas_kabul', { p_id: id }), 
 function takasReddet(id) { islem(() => rpc('ciftlik_takas_reddet', { p_id: id }), () => 'Teklif kapatıldı').then(takasYukle); }
 
 /* ---------- Sohbet ---------- */
+let kanal = null;
+function gercekZamanliBaslat() {
+  if (!window.supabase || !cfgAl() || kanal) return;
+  try {
+    const sb = window.supabase.createClient(CFG.url, CFG.anon, { auth: { persistSession: false } });
+    sb.realtime.setAuth(CFG.token);
+    kanal = sb.channel('ciftlik-sohbet')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'ciftlik_mesaj' }, (p) => {
+        const m = p.new;
+        if (!m || m.id <= sonMesajId) return;
+        sonMesajId = m.id;
+        const kutu = $('sohbetKutu');
+        kutu.insertAdjacentHTML('beforeend', '<div class="mesaj' + (m.gonderen === CFG.uid ? ' benim' : '') + '"><b>' +
+          esc(m.ad) + ':</b> ' + esc(m.metin) + '</div>');
+        kutu.scrollTop = kutu.scrollHeight;
+      })
+      .subscribe();
+  } catch (e) { /* yoklama yedek olarak çalışır */ }
+}
 async function sohbetYukle() {
   try {
     const yeniler = await rpc('ciftlik_mesajlar', { p_son: sonMesajId });
@@ -411,7 +432,8 @@ function sekme(s) {
   hata('');
   yukle();
   setInterval(() => { if (aktif === 'ciftlik') yukle(); }, 15000);
-  setInterval(() => { if (aktif === 'sohbet') sohbetYukle(); }, 3000);
+  gercekZamanliBaslat();
+  setInterval(() => { if (aktif === 'sohbet') sohbetYukle(); }, 8000);
 })();
 </script>
 </body>
