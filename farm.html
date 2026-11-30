@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Altın Çiftlik</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;min-height:100%;color:#fff3d6;font-family:-apple-system,Roboto,Arial,sans-serif;background:#2b4a1f}
+body{background:radial-gradient(ellipse at 50% 0,#6fa84a 0,#3f6e2a 55%,#1f3a16 100%) fixed}
+#app{max-width:480px;margin:0 auto;padding:8px 10px 40px}
+.gizle{display:none!important}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.rozet{background:rgba(20,30,10,.6);border:1.5px solid #e0b24a;border-radius:14px;padding:6px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+.rozet small{display:block;font-size:10px;color:#ffe9a8;font-weight:700}
+h1{margin:0;font-size:18px;color:#ffd76a;text-shadow:0 2px 0 #5a3a00}
+h3{margin:10px 0 6px;font-size:15px;color:#ffe9a8}
+.sekmeler{display:flex;gap:5px;margin:8px 0;overflow-x:auto}
+.sekme{flex:0 0 auto;padding:8px 10px;border-radius:12px;background:rgba(20,30,10,.5);border:1.5px solid #6b8f47;color:#e9f5d8;font-weight:800;font-size:13px}
+.sekme.on{background:linear-gradient(#ffe27a,#f0a81c);color:#3b2406;border-color:#f0a81c}
+.btn{background:linear-gradient(#ffe27a,#f0a81c);color:#3b2406;border:0;border-radius:12px;padding:8px 10px;font-weight:800;font-size:13px;box-shadow:0 3px 0 #98660f;margin:2px}
+.btn.yesil{background:linear-gradient(#8ee46f,#3fa33a);color:#fff;box-shadow:0 3px 0 #22611e}
+.btn.ikincil{background:rgba(20,30,10,.6);color:#fff3d6;border:1.5px solid #6b8f47;box-shadow:none}
+.btn.kirmizi{background:linear-gradient(#ff8a7a,#d9473a);color:#fff;box-shadow:0 3px 0 #8a2a20}
+.btn:disabled{opacity:.4}
+.tarlalar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tarla{background:linear-gradient(#8a5a2b,#5a3a18);border:3px solid #3b2410;border-radius:16px;min-height:112px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 0 0 2px #a9743f,0 4px 8px rgba(0,0,0,.4)}
+.tarla.kilit{background:#3a3a33;border-color:#222;color:#aaa}
+.tarla.hazir{box-shadow:0 0 0 3px #8ee46f,0 4px 8px rgba(0,0,0,.4)}
+.tarla .emoji{font-size:32px;line-height:1}
+.tarla .sayac{font-size:12px;font-weight:800;color:#ffe9a8;margin-top:4px}
+.tarla .ad{font-size:11px;color:#f7e6b8;font-weight:700}
+.bos{font-size:13px;color:#f3e7c7;font-weight:800;border:2px dashed #e0b24a;border-radius:12px;padding:10px 6px;width:100%}
+.panel{background:rgba(15,25,8,.55);border:1.5px solid #6b8f47;border-radius:16px;padding:10px;margin-top:8px}
+.satir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.satir:last-child{border-bottom:0}.grow{flex:1;min-width:0}
+.muted{color:#d7e8c2;font-size:12px}
+.kart{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:rgba(0,0,0,.25);margin-bottom:6px}
+.kart .e{font-size:26px}
+.kart.kilit{opacity:.5}
+input,select{background:#1b2a10;border:1.5px solid #6b8f47;border-radius:10px;padding:8px;color:#fff3d6;font-size:14px;width:100%;margin:3px 0}
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#bilgi{color:#c6f29b;font-size:13px;min-height:18px;text-align:center;font-weight:700;margin-top:6px}
+#hata{color:#ffb199;font-size:13px;min-height:18px;text-align:center;margin-top:6px}
+.sohbetKutu{height:280px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:12px;padding:8px}
+.mesaj{margin-bottom:6px;font-size:14px}
+.mesaj b{color:#ffd76a}
+.mesaj.benim b{color:#8ee46f}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="ust">
+    <div class="rozet"><small>Çiftçi</small><span id="ad">—</span></div>
+    <h1>Altın Çiftlik</h1>
+    <div class="rozet"><small>Altın</small><span id="altin">0</span> 🪙</div>
+  </div>
+  <div class="ust" style="justify-content:center;gap:10px">
+    <div class="rozet"><small>Seviye</small><span id="seviye">1</span></div>
+    <div class="rozet"><small>Hasat</small><span id="hasat">0</span></div>
+  </div>
+
+  <div class="sekmeler">
+    <div class="sekme on" id="s-ciftlik" onclick="sekme('ciftlik')">Çiftlik</div>
+    <div class="sekme" id="s-pazar" onclick="sekme('pazar')">Pazar</div>
+    <div class="sekme" id="s-takas" onclick="sekme('takas')">Takas</div>
+    <div class="sekme" id="s-sohbet" onclick="sekme('sohbet')">Sohbet</div>
+    <div class="sekme" id="s-komsu" onclick="sekme('komsu')">Komşular</div>
+  </div>
+
+  <!-- ÇİFTLİK -->
+  <div id="t-ciftlik">
+    <div class="tarlalar" id="tarlalar"></div>
+    <div class="panel" id="gorevPanel"></div>
+    <h3>Binalar</h3>
+    <div class="panel" id="binaPanel"></div>
+    <h3>Envanterin</h3>
+    <div class="panel" id="envPanel"><div class="muted">Hasat ettiğin ürünler burada.</div></div>
+  </div>
+
+  <!-- PAZAR -->
+  <div id="t-pazar" class="gizle">
+    <h3>Pazara ürün koy</h3>
+    <div class="panel">
+      <select id="pzUrun"></select>
+      <div class="izgara">
+        <input id="pzAdet" type="number" min="1" placeholder="Adet">
+        <input id="pzFiyat" type="number" min="1" placeholder="Birim fiyat (🪙)">
+      </div>
+      <button class="btn yesil" onclick="pazaraKoy()">Pazara koy</button>
+    </div>
+    <h3>Pazar ilanları</h3>
+    <div id="pzListe"></div>
+  </div>
+
+  <!-- TAKAS -->
+  <div id="t-takas" class="gizle">
+    <h3>Takas teklifi</h3>
+    <div class="panel">
+      <select id="tkHedef"></select>
+      <div class="izgara">
+        <select id="tkTeklifUrun"></select>
+        <input id="tkTeklifAdet" type="number" min="1" placeholder="Verdiğin adet">
+        <select id="tkIstenenUrun"></select>
+        <input id="tkIstenenAdet" type="number" min="1" placeholder="İstediğin adet">
+      </div>
+      <button class="btn yesil" onclick="takasTeklif()">Teklif gönder</button>
+    </div>
+    <h3>Açık teklifler</h3>
+    <div class="panel" id="tkListe"></div>
+  </div>
+
+  <!-- SOHBET -->
+  <div id="t-sohbet" class="gizle">
+    <div class="sohbetKutu" id="sohbetKutu"></div>
+    <div class="izgara" style="grid-template-columns:1fr auto;margin-top:6px">
+      <input id="mesajGiris" maxlength="200" placeholder="Bir şey yaz…">
+      <button class="btn yesil" onclick="mesajGonder()">Gönder</button>
+    </div>
+  </div>
+
+  <!-- KOMŞULAR -->
+  <div id="t-komsu" class="gizle">
+    <div class="panel" id="komsuListe"></div>
+    <div id="komsuTarla" class="gizle">
+      <div class="ust"><button class="btn ikincil" onclick="komsuKapat()">← Geri</button><div class="rozet"><span id="komsuAd">—</span></div></div>
+      <div class="tarlalar" id="komsuTarlalar"></div>
+      <div class="muted" style="text-align:center;margin-top:6px">Komşunun çiftliğini sadece görürsün.</div>
+    </div>
+  </div>
+
+  <div id="bilgi"></div>
+  <div id="hata"></div>
+</div>
+
+<div id="sheet" class="gizle" style="position:fixed;left:0;right:0;bottom:0;max-height:70vh;overflow:auto;background:#1e2e12;border-top:3px solid #e0b24a;border-radius:18px 18px 0 0;padding:14px;z-index:9">
+  <button class="btn ikincil" style="float:right" onclick="sheetKapat()">Kapat</button>
+  <h3 style="margin-top:0">Tarlaya ne ekeceksin?</h3>
+  <div id="urunler"></div>
+</div>
+
+<script>
+// Oturum bilgisi uygulamadan biraz geç gelebilir; her çağrıda yeniden okunur
+let CFG = null;
+function cfgAl() { if (!CFG) CFG = window.ARI_CIFTLIK || null; return CFG; }
+
+let durum = null, sunucuFark = 0, secilenSlot = null, aktif = 'ciftlik', mesgul = false;
+let sonMesajId = 0, komsular = [];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function hata(m) { $('hata').textContent = m || ''; }
+function bilgi(m) { $('bilgi').textContent = m || ''; clearTimeout(bilgi._t); bilgi._t = setTimeout(() => $('bilgi').textContent = '', 2600); }
+const simdiMs = () => Date.now() + sunucuFark;
+
+async function rpc(ad, body) {
+  if (!cfgAl()) throw new Error('Oturum yok. Oyunu uygulamadan aç.');
+  const r = await fetch(CFG.url + '/rest/v1/rpc/' + ad, {
+    method: 'POST',
+    headers: { apikey: CFG.anon, Authorization: 'Bearer ' + CFG.token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body || {})
+  });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('Hata ' + r.status));
+  return j;
+}
+function sureYaz(sn) {
+  const dk = Math.floor(sn / 60), s = sn % 60;
+  return dk > 0 ? dk + ' dk ' + (s < 10 ? '0' : '') + s + ' sn' : s + ' sn';
+}
+function kalanSn(t) {
+  if (!t.urun || !t.ekim) return 0;
+  const bitis = new Date(t.ekim).getTime() + (t.sure || 0) * 1000;
+  return Math.max(0, Math.ceil((bitis - simdiMs()) / 1000));
+}
+
+/* ---------- Veri ---------- */
+async function yukle() {
+  try {
+    const d = await rpc('ciftlik_al', {});
+    sunucuFark = new Date(d.simdi).getTime() - Date.now();
+    durum = d;
+    hata('');
+    render();
+  } catch (e) { hata(e.message); }
+}
+
+/* ---------- Çiftlik sekmesi ---------- */
+function tarlaHtml(t, benim) {
+  if (!t.acik) return '<div class="tarla kilit"><div class="emoji">🔒</div><div class="ad">Seviye ile açılır</div></div>';
+  if (!t.urun) {
+    return benim
+      ? '<div class="tarla" onclick="tarlaTikla(' + t.slot + ')"><div class="bos">+ Ek</div></div>'
+      : '<div class="tarla"><div class="ad">Boş</div></div>';
+  }
+  const sn = kalanSn(t);
+  const hazir = sn <= 0;
+  const alt = hazir
+    ? (benim ? '<button class="btn yesil" onclick="hasatEt(' + t.slot + ')">Hasat et</button>' : '<div class="sayac">Hazır</div>')
+    : '<div class="sayac">' + sureYaz(sn) + '</div>';
+  return '<div class="tarla' + (hazir ? ' hazir' : '') + '"><div class="emoji">' + (t.emoji || '🌱') + '</div>' + alt + '</div>';
+}
+
+function render() {
+  if (!durum) return;
+  $('ad').textContent = durum.ad;
+  $('altin').textContent = durum.altin;
+  $('seviye').textContent = durum.seviye;
+  $('hasat').textContent = durum.hasat;
+  if (aktif === 'ciftlik') {
+    $('tarlalar').innerHTML = durum.tarlalar.map((t) => tarlaHtml(t, true)).join('');
+    gorevCiz();
+    binaCiz();
+    envCiz();
+  }
+  if (aktif === 'pazar') pazarSecimCiz();
+  if (aktif === 'takas') takasSecimCiz();
+}
+setInterval(() => { if (durum && aktif === 'ciftlik') $('tarlalar').innerHTML = durum.tarlalar.map((t) => tarlaHtml(t, true)).join(''); }, 1000);
+
+function gorevCiz() {
+  const g = durum.gorev;
+  if (!g || g.bitti) { $('gorevPanel').innerHTML = '<div class="muted">🎉 Tüm görevler tamamlandı.</div>'; return; }
+  const hazir = g.ilerleme >= g.hedef;
+  $('gorevPanel').innerHTML = '<div class="satir"><div class="grow"><b>Görev: ' + esc(g.ad) + '</b>' +
+    '<div class="muted">' + g.ilerleme + ' / ' + g.hedef + ' · ödül ' + g.odul + ' 🪙</div></div>' +
+    '<button class="btn ' + (hazir ? 'yesil' : 'ikincil') + '" ' + (hazir ? '' : 'disabled') + ' onclick="gorevAl()">Ödülü al</button></div>';
+}
+
+function binaCiz() {
+  const sahip = durum.binalar || [];
+  const kumes = sahip.find((b) => b.kod === 'kumes');
+  const kuyu = sahip.find((b) => b.kod === 'kuyu');
+  let h = '';
+  if (kumes) {
+    h += '<div class="satir"><div class="grow"><b>🐔 Tavuk kümesi</b><div class="muted">3 tavuk · yumurta: ' + (kumes.stok || 0) + ' hazır</div></div>' +
+      '<button class="btn yesil" ' + ((kumes.stok || 0) > 0 ? '' : 'disabled') + ' onclick="yumurtaTopla()">Topla</button></div>';
+  } else {
+    h += '<div class="satir"><div class="grow"><b>🐔 Tavuk kümesi</b><div class="muted">300 🪙 · seviye 2</div></div>' +
+      '<button class="btn" onclick="binaYap(\'kumes\')">Yap</button></div>';
+  }
+  if (kuyu) {
+    h += '<div class="satir"><div class="grow"><b>🪣 Kuyu</b><div class="muted">Ekinler %25 daha hızlı olgunlaşır</div></div><span>✅</span></div>';
+  } else {
+    h += '<div class="satir"><div class="grow"><b>🪣 Kuyu</b><div class="muted">200 🪙 · seviye 1 · ekinler %25 hızlı</div></div>' +
+      '<button class="btn" onclick="binaYap(\'kuyu\')">Yap</button></div>';
+  }
+  $('binaPanel').innerHTML = h;
+}
+
+function envCiz() {
+  const env = durum.envanter || [];
+  if (!env.length) { $('envPanel').innerHTML = '<div class="muted">Hasat ettiğin ürünler burada.</div>'; return; }
+  $('envPanel').innerHTML = env.map((e) =>
+    '<div class="satir"><div style="font-size:24px">' + e.emoji + '</div><div class="grow"><b>' + esc(e.ad) + '</b> × ' + e.adet +
+    '<div class="muted">Köy fiyatı ' + e.satis + ' 🪙</div></div>' +
+    '<button class="btn ikincil" onclick="sat(\'' + e.urun + '\',1)">1 sat</button>' +
+    '<button class="btn" onclick="sat(\'' + e.urun + '\',' + e.adet + ')">Hepsini sat</button></div>').join('');
+}
+
+/* ---------- Ekme ---------- */
+function tarlaTikla(slot) {
+  secilenSlot = slot;
+  $('urunler').innerHTML = durum.urunler.map((u) => {
+    const kilit = u.seviye > durum.seviye;
+    const yetmiyor = u.fiyat > durum.altin;
+    return '<div class="kart' + (kilit ? ' kilit' : '') + '"><div class="e">' + u.emoji + '</div>' +
+      '<div class="grow"><b>' + esc(u.ad) + '</b><div class="muted">' + sureYaz(u.sure) + ' · satış ' + u.satis + ' 🪙</div>' +
+      '<div class="muted">Fiyat ' + u.fiyat + ' 🪙' + (kilit ? ' · seviye ' + u.seviye + ' gerekir' : '') + '</div></div>' +
+      '<button class="btn" ' + ((kilit || yetmiyor) ? 'disabled' : '') + ' onclick="ekimYap(\'' + u.kod + '\')">Ek</button></div>';
+  }).join('');
+  $('sheet').classList.remove('gizle');
+}
+function sheetKapat() { $('sheet').classList.add('gizle'); secilenSlot = null; }
+
+/* ---------- İşlemler (hepsi sunucuda doğrulanır) ---------- */
+async function islem(fn, basari) {
+  if (mesgul) return;
+  mesgul = true;
+  try { const r = await fn(); if (basari) bilgi(basari(r)); hata(''); await yukle(); }
+  catch (e) { hata(e.message); }
+  mesgul = false;
+}
+const ekimYap = (kod) => { sheetKapat(); islem(() => rpc('ciftlik_ek', { p_slot: secilenSlot, p_urun: kod }), () => '🌱 Ekildi'); };
+const hasatEt = (slot) => islem(() => rpc('ciftlik_hasat', { p_slot: slot }), () => '🧺 Hasat edildi');
+const sat = (urun, adet) => islem(() => rpc('ciftlik_sat', { p_urun: urun, p_adet: adet }), (r) => '💰 +' + r.kazanc + ' 🪙');
+const binaYap = (kod) => islem(() => rpc('ciftlik_bina_yap', { p_kod: kod }), () => '🏗️ Bina yapıldı');
+const yumurtaTopla = () => islem(() => rpc('ciftlik_yumurta_topla', {}), (r) => '🥚 ' + r.adet + ' yumurta toplandı');
+const gorevAl = () => islem(() => rpc('ciftlik_gorev_al', {}), (r) => '🏆 +' + r.odul + ' 🪙');
+
+/* ---------- Pazar ---------- */
+function pazarSecimCiz() {
+  const env = durum.envanter || [];
+  $('pzUrun').innerHTML = env.length ? env.map((e) => '<option value="' + e.urun + '">' + e.emoji + ' ' + esc(e.ad) + ' (' + e.adet + ')</option>').join('')
+    : '<option value="">Envanterin boş</option>';
+}
+async function pazarYukle() {
+  try {
+    const liste = await rpc('ciftlik_pazar_listele', {});
+    $('pzListe').innerHTML = liste.length ? liste.map((l) =>
+      '<div class="kart"><div class="e">' + l.emoji + '</div><div class="grow"><b>' + esc(l.ad) + ' × ' + l.adet + '</b>' +
+      '<div class="muted">' + esc(l.satici) + ' · ' + l.fiyat + ' 🪙 / adet · toplam ' + (l.adet * l.fiyat) + ' 🪙</div></div>' +
+      (l.benim ? '<button class="btn ikincil" onclick="pazarIptal(' + l.id + ')">Geri al</button>'
+               : '<button class="btn yesil" onclick="pazarAl(' + l.id + ')">Satın al</button>') + '</div>').join('')
+      : '<div class="muted">Şu an ilan yok.</div>';
+  } catch (e) { hata(e.message); }
+}
+function pazaraKoy() {
+  const urun = $('pzUrun').value, adet = parseInt($('pzAdet').value, 10), fiyat = parseInt($('pzFiyat').value, 10);
+  if (!urun) { hata('Ürün seç'); return; }
+  islem(() => rpc('ciftlik_pazar_koy', { p_urun: urun, p_adet: adet, p_fiyat: fiyat }), () => '🏷️ İlan açıldı').then(pazarYukle);
+}
+function pazarAl(id) { islem(() => rpc('ciftlik_pazar_al', { p_id: id }), (r) => '🛒 ' + r.odenen + ' 🪙 ödendi').then(pazarYukle); }
+function pazarIptal(id) { islem(() => rpc('ciftlik_pazar_iptal', { p_id: id }), () => 'İlan geri alındı').then(pazarYukle); }
+
+/* ---------- Takas ---------- */
+function takasSecimCiz() {
+  const env = durum.envanter || [];
+  $('tkTeklifUrun').innerHTML = env.length ? env.map((e) => '<option value="' + e.urun + '">' + e.emoji + ' ' + esc(e.ad) + ' (' + e.adet + ')</option>').join('')
+    : '<option value="">Envanterin boş</option>';
+  const tum = (durum.urunler || []).map((u) => ({ kod: u.kod, emoji: u.emoji, ad: u.ad })).concat([{ kod: 'yumurta', emoji: '🥚', ad: 'Yumurta' }]);
+  $('tkIstenenUrun').innerHTML = tum.map((u) => '<option value="' + u.kod + '">' + u.emoji + ' ' + esc(u.ad) + '</option>').join('');
+  $('tkHedef').innerHTML = komsular.map((k) => '<option value="' + k.kullanici_id + '">' + esc(k.ad) + '</option>').join('') || '<option value="">Komşu yok</option>';
+}
+async function takasYukle() {
+  try {
+    komsular = await rpc('ciftlik_komsular', {});
+    takasSecimCiz();
+    const liste = await rpc('ciftlik_takas_listele', {});
+    $('tkListe').innerHTML = liste.length ? liste.map((t) =>
+      '<div class="satir"><div class="grow"><b>' + esc(t.karsi) + '</b><div class="muted">' +
+      (t.gelen ? 'Sana teklif: ' : 'Senin teklifin: ') + esc(t.teklif) + ' ↔ ' + esc(t.istenen) + '</div></div>' +
+      (t.gelen ? '<button class="btn yesil" onclick="takasKabul(' + t.id + ')">Kabul</button><button class="btn kirmizi" onclick="takasReddet(' + t.id + ')">Reddet</button>'
+               : '<button class="btn ikincil" onclick="takasReddet(' + t.id + ')">Geri çek</button>') + '</div>').join('')
+      : '<div class="muted">Açık teklif yok.</div>';
+  } catch (e) { hata(e.message); }
+}
+function takasTeklif() {
+  const hedef = $('tkHedef').value, tu = $('tkTeklifUrun').value, ta = parseInt($('tkTeklifAdet').value, 10);
+  const iu = $('tkIstenenUrun').value, ia = parseInt($('tkIstenenAdet').value, 10);
+  if (!hedef || !tu) { hata('Komşu ve ürün seç'); return; }
+  islem(() => rpc('ciftlik_takas_teklif', { p_hedef: hedef, p_teklif_urun: tu, p_teklif_adet: ta, p_istenen_urun: iu, p_istenen_adet: ia }), () => '🤝 Teklif gönderildi').then(takasYukle);
+}
+function takasKabul(id) { islem(() => rpc('ciftlik_takas_kabul', { p_id: id }), () => '🤝 Takas tamamlandı').then(takasYukle); }
+function takasReddet(id) { islem(() => rpc('ciftlik_takas_reddet', { p_id: id }), () => 'Teklif kapatıldı').then(takasYukle); }
+
+/* ---------- Sohbet ---------- */
+async function sohbetYukle() {
+  try {
+    const yeniler = await rpc('ciftlik_mesajlar', { p_son: sonMesajId });
+    if (!yeniler.length) return;
+    sonMesajId = yeniler[yeniler.length - 1].id;
+    const kutu = $('sohbetKutu');
+    kutu.insertAdjacentHTML('beforeend', yeniler.map((m) =>
+      '<div class="mesaj' + (m.benim ? ' benim' : '') + '"><b>' + esc(m.ad) + ':</b> ' + esc(m.metin) + '</div>').join(''));
+    kutu.scrollTop = kutu.scrollHeight;
+  } catch (e) { hata(e.message); }
+}
+async function mesajGonder() {
+  const m = $('mesajGiris').value.trim();
+  if (!m) return;
+  try {
+    await rpc('ciftlik_mesaj_gonder', { p_metin: m });
+    $('mesajGiris').value = '';
+    await sohbetYukle();
+  } catch (e) { hata(e.message); }
+}
+
+/* ---------- Komşular ---------- */
+async function komsulariYukle() {
+  try {
+    komsular = await rpc('ciftlik_komsular', {});
+    $('komsuListe').innerHTML = komsular.length ? komsular.map((k) =>
+      '<div class="satir" onclick="komsuAc(\'' + k.kullanici_id + '\')"><div class="grow"><b>' + esc(k.ad) +
+      '</b><div class="muted">Seviye ' + k.seviye + ' · ' + k.hasat + ' hasat</div></div><span>🏡</span></div>').join('')
+      : '<div class="muted">Henüz başka çiftlik yok.</div>';
+  } catch (e) { hata(e.message); }
+}
+async function komsuAc(id) {
+  try {
+    const d = await rpc('ciftlik_bak', { p_kullanici: id });
+    $('komsuAd').textContent = d.ad + ' (Seviye ' + d.seviye + ')';
+    $('komsuTarlalar').innerHTML = d.tarlalar.map((t) => tarlaHtml(t, false)).join('');
+    $('komsuListe').classList.add('gizle');
+    $('komsuTarla').classList.remove('gizle');
+  } catch (e) { hata(e.message); }
+}
+function komsuKapat() {
+  $('komsuTarla').classList.add('gizle');
+  $('komsuListe').classList.remove('gizle');
+}
+
+/* ---------- Sekmeler ---------- */
+function sekme(s) {
+  aktif = s;
+  ['ciftlik', 'pazar', 'takas', 'sohbet', 'komsu'].forEach((k) => {
+    $('s-' + k).className = 'sekme' + (k === s ? ' on' : '');
+    $('t-' + k).classList.toggle('gizle', k !== s);
+  });
+  if (s === 'ciftlik') yukle();
+  if (s === 'pazar') { pazarSecimCiz(); pazarYukle(); }
+  if (s === 'takas') takasYukle();
+  if (s === 'sohbet') sohbetYukle();
+  if (s === 'komsu') komsulariYukle();
+}
+
+/* ---------- Başlat ---------- */
+(async () => {
+  hata('Bağlanıyor…');
+  for (let i = 0; i < 40 && !cfgAl(); i++) await new Promise((r) => setTimeout(r, 200));
+  hata('');
+  yukle();
+  setInterval(() => { if (aktif === 'ciftlik') yukle(); }, 15000);
+  setInterval(() => { if (aktif === 'sohbet') sohbetYukle(); }, 3000);
+})();
+</script>
+</body>
+</html>
