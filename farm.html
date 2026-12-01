@@ -59,6 +59,8 @@ input,select{background:#1b2a10;border:1.5px solid #6b8f47;border-radius:10px;pa
   <div class="ust" style="justify-content:center;gap:10px">
     <div class="rozet"><small>Seviye</small><span id="seviye">1</span></div>
     <div class="rozet"><small>Hasat</small><span id="hasat">0</span></div>
+    <div class="rozet"><small>Hava</small><span id="hava">—</span></div>
+    <div class="rozet"><small>Saat</small><span id="saat">—</span></div>
   </div>
 
   <div class="sekmeler">
@@ -67,12 +69,15 @@ input,select{background:#1b2a10;border:1.5px solid #6b8f47;border-radius:10px;pa
     <div class="sekme" id="s-takas" onclick="sekme('takas')">Takas</div>
     <div class="sekme" id="s-sohbet" onclick="sekme('sohbet')">Sohbet</div>
     <div class="sekme" id="s-komsu" onclick="sekme('komsu')">Komşular</div>
+    <div class="sekme" id="s-karakter" onclick="sekme('karakter')">Karakterler</div>
   </div>
 
   <!-- ÇİFTLİK -->
   <div id="t-ciftlik">
     <div class="tarlalar" id="tarlalar"></div>
     <div class="panel" id="gorevPanel"></div>
+    <h3>Günlük görevler</h3>
+    <div class="panel" id="gunlukPanel"><div class="muted">Yükleniyor…</div></div>
     <h3>Binalar</h3>
     <div class="panel" id="binaPanel"></div>
     <h3>Envanterin</h3>
@@ -118,6 +123,12 @@ input,select{background:#1b2a10;border:1.5px solid #6b8f47;border-radius:10px;pa
       <input id="mesajGiris" maxlength="200" placeholder="Bir şey yaz…">
       <button class="btn yesil" onclick="mesajGonder()">Gönder</button>
     </div>
+  </div>
+
+  <!-- KARAKTERLER -->
+  <div id="t-karakter" class="gizle">
+    <div class="panel" id="karakterListe"><div class="muted">Yükleniyor…</div></div>
+    <div class="muted" style="text-align:center;margin-top:6px">Her karaktere günde bir hediye verebilirsin. Sevdiği ürünü verirsen daha çok altın ve puan kazanırsın.</div>
   </div>
 
   <!-- KOMŞULAR -->
@@ -183,7 +194,28 @@ async function yukle() {
     durum = d;
     hata('');
     render();
+    gunlukYukle();
+    havaYukle();
   } catch (e) { hata(e.message); }
+}
+
+async function gunlukYukle() {
+  try {
+    const liste = await rpc('ciftlik_gunluk_al', {});
+    $('gunlukPanel').innerHTML = liste.map((g) => {
+      const hazir = g.ilerleme >= g.hedef && !g.alindi;
+      return '<div class="satir"><div class="grow"><b>' + esc(g.ad) + '</b><div class="muted">' + g.ilerleme + ' / ' + g.hedef + ' · ödül ' + g.odul + ' 🪙</div></div>' +
+        (g.alindi ? '<span>✅</span>' : '<button class="btn ' + (hazir ? 'yesil' : 'ikincil') + '" ' + (hazir ? '' : 'disabled') + ' onclick="gunlukOdul(\'' + g.kod + '\')">Al</button>') + '</div>';
+    }).join('');
+  } catch (e) { hata(e.message); }
+}
+const gunlukOdul = (kod) => islem(() => rpc('ciftlik_gunluk_odul', { p_kod: kod }), (r) => '🏆 +' + r.odul + ' 🪙');
+
+async function havaYukle() {
+  try {
+    const h = await rpc('ciftlik_hava', {});
+    $('hava').textContent = h.yagmur ? '🌧️ Yağmur' : '☀️ Güneşli';
+  } catch (e) { /* yoksayılır */ }
 }
 
 /* ---------- Çiftlik sekmesi ---------- */
@@ -234,6 +266,15 @@ function binaCiz() {
   if (!tanim.length) { $('binaPanel').innerHTML = '<div class="muted">Binalar yükleniyor…</div>'; return; }
   $('binaPanel').innerHTML = tanim.map((b) => {
     const sahip = sahipler.find((x) => x.kod === b.kod);
+    if (sahip && sahip.asama < 3) {
+      // Harabe / onarım: 3 aşama
+      const oran = Math.round((sahip.asama / 3) * 100);
+      const maliyet = Math.ceil(b.fiyat / 3);
+      return '<div class="satir"><div style="font-size:24px">' + (sahip.asama === 0 ? '🏚️' : '🛠️') + '</div>' +
+        '<div class="grow"><b>' + esc(b.ad) + ' (onarılıyor)</b><div class="muted">Aşama ' + sahip.asama + ' / 3 · %' + oran + '</div>' +
+        '<div style="height:8px;background:rgba(0,0,0,.35);border-radius:6px;margin-top:4px"><div style="height:8px;width:' + oran + '%;background:#8ee46f;border-radius:6px"></div></div></div>' +
+        '<button class="btn" ' + (durum.altin < maliyet ? 'disabled' : '') + ' onclick="onar(\'' + b.kod + '\')">Onar (' + maliyet + ' 🪙)</button></div>';
+    }
     if (sahip) {
       const uret = sahip.uretici
         ? '<div class="muted">' + (sahip.stok || 0) + ' / ' + sahip.max + ' hazır</div>' : '';
@@ -245,8 +286,8 @@ function binaCiz() {
     const kilit = b.seviye > durum.seviye;
     const yetmiyor = b.fiyat > durum.altin;
     return '<div class="satir' + (kilit ? ' kilit' : '') + '"><div style="font-size:24px">' + b.emoji + '</div><div class="grow"><b>' + esc(b.ad) + '</b>' +
-      '<div class="muted">' + b.fiyat + ' 🪙 · seviye ' + b.seviye + (b.uretici ? ' · üretir' : '') + '</div></div>' +
-      '<button class="btn" ' + ((kilit || yetmiyor) ? 'disabled' : '') + ' onclick="binaYap(\'' + b.kod + '\')">Yap</button></div>';
+      '<div class="muted">' + b.fiyat + ' 🪙 · seviye ' + b.seviye + (b.uretici ? ' · üretir' : '') + ' · önce harabe olarak başlar</div></div>' +
+      '<button class="btn" ' + ((kilit || yetmiyor) ? 'disabled' : '') + ' onclick="binaYap(\'' + b.kod + '\')">Kur</button></div>';
   }).join('');
 }
 
@@ -284,9 +325,10 @@ async function islem(fn, basari) {
   mesgul = false;
 }
 const ekimYap = (kod) => { sheetKapat(); islem(() => rpc('ciftlik_ek', { p_slot: secilenSlot, p_urun: kod }), () => '🌱 Ekildi'); };
-const hasatEt = (slot) => islem(() => rpc('ciftlik_hasat', { p_slot: slot }), () => '🧺 Hasat edildi');
+const hasatEt = (slot) => islem(() => rpc('ciftlik_hasat', { p_slot: slot }), (r) => r.yagmurBonus ? '🌧️ Yağmur sulamış: +1 ekstra ürün!' : '🧺 Hasat edildi');
 const sat = (urun, adet) => islem(() => rpc('ciftlik_sat', { p_urun: urun, p_adet: adet }), (r) => '💰 +' + r.kazanc + ' 🪙');
-const binaYap = (kod) => islem(() => rpc('ciftlik_bina_yap', { p_kod: kod }), () => '🏗️ Bina yapıldı');
+const binaYap = (kod) => islem(() => rpc('ciftlik_bina_yap', { p_kod: kod }), () => '🏗️ Harabe alındı, onarmaya başla');
+const onar = (kod) => islem(() => rpc('ciftlik_bina_onar', { p_kod: kod }), (r) => r.tamam ? '🏘️ Bina tamamlandı!' : '🛠️ Aşama tamam');
 const uretTopla = (kod) => islem(() => rpc('ciftlik_uret_topla', { p_kod: kod }), (r) => '📦 ' + r.adet + ' ' + r.urun + ' toplandı');
 const gorevAl = () => islem(() => rpc('ciftlik_gorev_al', {}), (r) => '🏆 +' + r.odul + ' 🪙');
 
@@ -387,6 +429,32 @@ async function mesajGonder() {
   } catch (e) { hata(e.message); }
 }
 
+/* ---------- Karakterler ---------- */
+async function karakterYukle() {
+  try {
+    const liste = await rpc('ciftlik_karakterler', {});
+    const env = durum ? (durum.envanter || []) : [];
+    $('karakterListe').innerHTML = liste.map((k) => {
+      const secenek = env.length
+        ? env.map((e) => '<option value="' + e.urun + '">' + e.emoji + ' ' + esc(e.ad) + ' (' + e.adet + ')</option>').join('')
+        : '<option value="">Envanterin boş</option>';
+      return '<div class="kart" style="flex-direction:column;align-items:stretch"><div class="satir" style="border:0;padding:0">' +
+        '<div class="grow"><b>' + esc(k.ad) + '</b><div class="muted">' + esc(k.meslek) + ' · puan ' + k.puan + '</div></div></div>' +
+        '<div class="muted" style="margin:4px 0">“' + esc(k.selam) + '”</div>' +
+        '<div class="muted">Sevdiği ürün: ' + esc(k.sevdigi) + '</div>' +
+        (k.bugunVerildi ? '<div class="muted">Bugün hediye verdin.</div>' :
+          '<div class="izgara" style="grid-template-columns:1fr auto"><select id="hd-' + k.kod + '">' + secenek + '</select>' +
+          '<button class="btn yesil" onclick="hediyeVer(\'' + k.kod + '\')">Ver</button></div>') + '</div>';
+    }).join('');
+  } catch (e) { hata(e.message); }
+}
+function hediyeVer(kod) {
+  const urun = $('hd-' + kod).value;
+  if (!urun) { hata('Envanterinde ürün yok'); return; }
+  islem(() => rpc('ciftlik_hediye', { p_kod: kod, p_urun: urun }), (r) =>
+    (r.sevildi ? '💖 Çok sevindi! +' : '🎁 Teşekkür! +') + r.altin + ' 🪙').then(karakterYukle);
+}
+
 /* ---------- Komşular ---------- */
 async function komsulariYukle() {
   try {
@@ -414,7 +482,7 @@ function komsuKapat() {
 /* ---------- Sekmeler ---------- */
 function sekme(s) {
   aktif = s;
-  ['ciftlik', 'pazar', 'takas', 'sohbet', 'komsu'].forEach((k) => {
+  ['ciftlik', 'pazar', 'takas', 'sohbet', 'komsu', 'karakter'].forEach((k) => {
     $('s-' + k).className = 'sekme' + (k === s ? ' on' : '');
     $('t-' + k).classList.toggle('gizle', k !== s);
   });
@@ -423,9 +491,23 @@ function sekme(s) {
   if (s === 'takas') takasYukle();
   if (s === 'sohbet') sohbetYukle();
   if (s === 'komsu') komsulariYukle();
+  if (s === 'karakter') karakterYukle();
 }
 
 /* ---------- Başlat ---------- */
+// Gün saati: telefonun saatine göre gündüz ve gece görünümü
+function saatGuncelle() {
+  const d = new Date();
+  const s = d.getHours();
+  $('saat').textContent = String(s).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + (s >= 6 && s < 18 ? ' ☀️' : ' 🌙');
+  const gece = s < 6 || s >= 18;
+  document.body.style.background = gece
+    ? 'radial-gradient(ellipse at 50% 0,#2a3a6a 0,#15223f 55%,#0a1222 100%) fixed'
+    : 'radial-gradient(ellipse at 50% 0,#6fa84a 0,#3f6e2a 55%,#1f3a16 100%) fixed';
+}
+saatGuncelle();
+setInterval(saatGuncelle, 30000);
+
 (async () => {
   hata('Bağlanıyor…');
   for (let i = 0; i < 40 && !cfgAl(); i++) await new Promise((r) => setTimeout(r, 200));
