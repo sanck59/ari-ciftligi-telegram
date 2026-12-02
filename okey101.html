@@ -4,491 +4,556 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>101 Okey</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-html,body{margin:0;background:#0f2b2b;color:#f3ffef;font-family:-apple-system,Roboto,Arial,sans-serif;min-height:100%}
-#app{max-width:560px;margin:0 auto;padding:10px 8px 40px;text-align:center}
-h1{margin:6px 0;font-size:22px;color:#ffd76a}
-#masa{background:#1d5555;border:6px solid #6b4220;border-radius:18px;padding:10px;min-height:90px;margin:8px 0;box-shadow:inset 0 0 24px rgba(0,0,0,.4)}
-.grup{display:inline-block;background:#fff8e8;color:#222;border-radius:8px;padding:6px 8px;margin:3px;font-weight:700;font-size:13px}
-#gosterge{font-size:14px;margin:4px 0}
-#durum{min-height:24px;margin:8px 0;font-weight:800;font-size:16px;color:#ffe9a8}
-#el{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0;min-height:64px}
-.tas{width:44px;height:58px;border-radius:9px;background:#fffbef;border:2px solid #d8c9a0;font-weight:900;font-size:19px;position:relative;box-shadow:0 3px 0 #b9a87a}
-.tas small{display:block;font-size:9px;color:#7a2a9a}
-.tas.okey{border-color:#ffd36b}
-.tas.sahte{color:#7a2a9a}
-.tas.secili{transform:translateY(-8px);box-shadow:0 0 0 3px #ffd36b,0 6px 10px rgba(0,0,0,.4)}
-#islemler{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
-.btn{background:linear-gradient(#ffe27a,#f0a81c);color:#3b2406;border:0;border-radius:14px;padding:10px 12px;font-weight:900;font-size:14px;box-shadow:0 3px 0 #98660f}
-.btn:disabled{opacity:.4}
-.btn.ikincil{background:rgba(255,255,255,.15);color:#f3ffef;box-shadow:none}
-.muted{color:#cfe5d5;font-size:13px;margin:3px 0}
-#puan{margin-top:8px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",Arial,sans-serif;
+  background:radial-gradient(circle at 50% 0%,#15453c 0%,#0b2a25 55%,#071a17 100%);color:#eaf6ef}
+body{padding-bottom:env(safe-area-inset-bottom)}
+#app{max-width:620px;margin:0 auto;padding:8px 10px 18px}
+h1{font-size:19px;margin:4px 0;color:#ffd76a;letter-spacing:.3px}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px}
+.kod{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,106,.35);
+  border-radius:12px;padding:5px 10px;font-size:13px;color:#ffe9a8}
+.kod b{letter-spacing:2px;font-size:15px;color:#fff}
+.elbilgi{font-size:12px;color:#a9c9bc;text-align:right;line-height:1.35}
+.rakipler{display:flex;gap:6px;margin:6px 0 8px;justify-content:center;flex-wrap:wrap}
+.rakip{flex:1 1 0;min-width:92px;max-width:150px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  border-radius:12px;padding:6px 7px;text-align:center;transition:.2s}
+.rakip.sira{border-color:#ffd76a;background:rgba(255,215,106,.16);box-shadow:0 0 0 1px rgba(255,215,106,.4)}
+.rakip.kat{opacity:.45}
+.rakip .ad{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rakip .sayi{font-size:11px;color:#b9d6c9;margin-top:2px}
+.rakip .mini{display:flex;justify-content:center;gap:2px;margin-top:3px}
+.rakip .mini i{width:9px;height:13px;border-radius:2px;background:linear-gradient(#fffdf3,#dfd3b2);
+  border:1px solid #b9a97f;display:inline-block}
+.rozet{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px;background:#1f7a53;color:#eafff3;margin-top:2px}
+.rozet.altin{background:#8a6a12;color:#ffe9a8}
+.masa{position:relative;background:linear-gradient(180deg,#1a5a4c,#124238);border:6px solid #6b4220;border-radius:20px;
+  padding:8px;box-shadow:inset 0 0 30px rgba(0,0,0,.35),0 8px 20px rgba(0,0,0,.35)}
+.orta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:76px}
+.yigin{text-align:center;flex:1}
+.yigin .etiket{font-size:10px;color:#bfe0d2;margin-top:2px}
+.desteYigin{position:relative;width:44px;height:60px;margin:0 auto;cursor:pointer}
+.desteYigin i{position:absolute;inset:0;border-radius:7px;background:repeating-linear-gradient(45deg,#2b6b8f,#2b6b8f 4px,#235a79 4px,#235a79 8px);
+  border:2px solid #d8e9f5;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.desteYigin i:nth-child(2){transform:translate(-3px,-3px)}
+.desteYigin i:nth-child(3){transform:translate(-6px,-6px)}
+.desteYigin span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:800;font-size:13px;
+  background:rgba(0,0,0,.45);border-radius:9px;padding:1px 7px;z-index:2;color:#fff}
+.gostergeKutu{display:flex;gap:5px;align-items:center;justify-content:center}
+.gostergeKutu .etiket{font-size:10px;color:#bfe0d2;text-align:center;line-height:1.3}
+.atilanYigin{min-height:62px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bos{color:#8fb3a6;font-size:11px;border:1px dashed rgba(255,255,255,.25);border-radius:8px;padding:8px 10px}
+.gruplar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;min-height:20px}
+.grup{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:4px 5px;position:relative}
+.grup.benim{border-color:rgba(255,215,106,.55)}
+.grup .sahip{font-size:9px;color:#c8e2d6;text-align:center;margin-bottom:2px;white-space:nowrap;overflow:hidden;max-width:110px;text-overflow:ellipsis}
+.grupTaslar{display:flex;gap:1px}
+.grup .tas{width:24px;height:33px;font-size:12px;border-radius:4px;box-shadow:0 1px 0 #b3a179}
+.grup .tas .nokta{width:6px;height:6px}
+.grup .isle{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#ffd76a;color:#3b2406;font-weight:900;font-size:13px;line-height:1}
+.elim{margin-top:10px}
+.elimUst{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#b9d6c9;padding:0 2px 4px}
+#elim{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:58px;padding:4px 0}
+.tas{position:relative;width:36px;height:49px;border-radius:7px;background:linear-gradient(180deg,#fffdf6,#ece0c4);
+  border:1px solid #c8b78e;box-shadow:0 2px 0 #a99671,inset 0 1px 0 #fff;font-weight:800;font-size:17px;
+  display:flex;align-items:center;justify-content:center;color:#222;transition:transform .12s;padding:0;line-height:1}
+.tas .nokta{position:absolute;left:4px;bottom:3px;width:8px;height:8px;border-radius:50%}
+.tas .kucuk{position:absolute;right:3px;top:2px;font-size:9px;opacity:.75}
+.tas.r0{color:#c0392b}.tas.r1{color:#2264b8}.tas.r2{color:#1e8a45}.tas.r3{color:#a8790b}
+.tas.r0 .nokta{background:#c0392b}.tas.r1 .nokta{background:#2264b8}.tas.r2 .nokta{background:#1e8a45}.tas.r3 .nokta{background:#e0b23a}
+.tas.okey{box-shadow:0 0 0 2px #ffd76a,0 2px 0 #a99671}
+.tas.sahte{color:#7b3fa0;background:linear-gradient(180deg,#fff,#f0e8ff);border-color:#c9b6e6}
+.tas.sahte .nokta{background:#7b3fa0}
+.tas.sec{transform:translateY(-9px);box-shadow:0 0 0 2px #7be0a3,0 5px 10px rgba(0,0,0,.35)}
+.tas:active{transform:translateY(-3px)}
+.aksiyon{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.btn{background:linear-gradient(#ffe27a,#efac20);color:#3b2406;border:0;border-radius:12px;padding:10px 13px;
+  font-weight:800;font-size:13px;box-shadow:0 3px 0 #96650f;cursor:pointer}
+.btn:active{transform:translateY(1px);box-shadow:0 2px 0 #96650f}
+.btn:disabled{opacity:.4;box-shadow:none;transform:none}
+.btn.ikincil{background:rgba(255,255,255,.13);color:#eaf6ef;box-shadow:none;border:1px solid rgba(255,255,255,.16)}
+.btn.yesil{background:linear-gradient(#7ad9a3,#2fa06a);color:#06281a;box-shadow:0 3px 0 #1c6b45}
+.btn.kirmizi{background:linear-gradient(#ff9a8b,#d84b3a);color:#2b0a06;box-shadow:0 3px 0 #8e2a1f}
+.mesaj{text-align:center;font-size:12px;color:#ffe9a8;margin-top:8px;min-height:16px;line-height:1.35}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;margin-top:10px}
+.panel h2{font-size:16px;margin:0 0 8px;color:#ffd76a}
+input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(0,0,0,.28);color:#fff;font-size:15px}
+label{font-size:12px;color:#b9d6c9;display:block;margin:8px 0 4px}
+.secim{display:flex;gap:6px;margin:4px 0 10px}
+.secim button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);
+  color:#eaf6ef;font-weight:700;font-size:13px}
+.secim button.on{background:#ffd76a;color:#3b2406;border-color:#ffd76a}
+.ipucu{text-align:center;font-size:12px;color:#9fc2b4;margin:8px 4px;line-height:1.45}
+.acPanel{background:rgba(0,0,0,.3);border:1px solid rgba(255,215,106,.4);border-radius:14px;padding:10px;margin-top:10px}
+.acPanel .grupListe{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.cip{background:rgba(255,255,255,.12);border-radius:9px;padding:4px 8px;font-size:11px}
+.cip.bos{background:none;border:1px dashed rgba(255,255,255,.25)}
+.katman{position:fixed;inset:0;background:rgba(4,15,12,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.katman .kutu{background:#12463b;border:1px solid rgba(255,215,106,.4);border-radius:18px;max-width:420px;width:100%;padding:16px;max-height:86vh;overflow:auto}
+.katman h3{margin:0 0 10px;color:#ffd76a;font-size:17px;text-align:center}
+.satir{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+.satir:last-child{border-bottom:0}
+.satir b{font-size:14px}
+.arti{color:#ffb4a8}.eksi{color:#8ff0b7}
+.hata{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#c0392b;color:#fff;
+  padding:10px 16px;border-radius:12px;font-size:13px;max-width:90%;text-align:center;z-index:80;box-shadow:0 6px 18px rgba(0,0,0,.4);display:none}
+.hata.on{display:block}
+.gizle{display:none!important}
+.seatSatir{display:flex;align-items:center;justify-content:space-between;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.seatSatir:last-child{border-bottom:0}
+.noktaSira{width:8px;height:8px;border-radius:50%;background:#ffd76a;display:inline-block;margin-right:5px}
 </style>
 </head>
 <body>
 <div id="app">
-  <h1>🃏 101 Okey</h1>
-  <button class="btn ikincil" id="yeniBtn">Yeni oyun</button>
-  <div id="gosterge"></div>
-  <div id="masa"></div>
-  <div id="durum"></div>
-  <div id="el"></div>
-  <div id="islemler"></div>
-  <div id="puan"></div>
+  <div class="ust">
+    <div><h1>🃏 101 Okey</h1><div class="elbilgi" id="altBaslik">Gerçek oyuncular</div></div>
+    <div class="kod gizle" id="kodKutu"><span>Oda</span><b id="odaKod">------</b></div>
+  </div>
+
+  <div id="oturumYok" class="panel gizle">
+    <h2>Oturum bulunamadı</h2>
+    <div class="ipucu">101 Okey'i uygulamanın içinden açman gerekiyor. Uygulamadan oyunu kapatıp yeniden aç.</div>
+  </div>
+
+  <div id="lobi" class="gizle">
+    <div id="lobiForm">
+    <div class="panel">
+      <h2>Masa kur</h2>
+      <label>Kaç el oynanacak?</label>
+      <div class="secim" id="elSecim">
+        <button data-el="5">5 el</button>
+        <button data-el="7">7 el</button>
+        <button data-el="11" class="on">11 el</button>
+      </div>
+      <button class="btn" style="width:100%" onclick="masaKur()">Masa kur ve kod al</button>
+      <div class="ipucu">Arkadaşlarınla aynı masada oynamak için oda kodunu paylaş.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Kodla katıl</h2>
+      <input id="katilKod" inputmode="numeric" maxlength="6" placeholder="6 haneli oda kodu">
+      <button class="btn yesil" style="width:100%;margin-top:8px" onclick="masayaKatil()">Masaya gir</button>
+    </div>
+
+    <div class="ipucu" id="devamKutu"></div>
+    </div>
+    <div id="odaLobi" class="gizle"></div>
+  </div>
+
+  <div id="masaEkran" class="gizle">
+    <div class="rakipler" id="rakipler"></div>
+    <div class="masa">
+      <div class="orta">
+        <div class="yigin">
+          <div class="gostergeKutu">
+            <div id="gostergeTas"></div>
+            <div class="etiket">gösterge<br><b id="okeyYazi"></b></div>
+          </div>
+        </div>
+        <div class="yigin">
+          <div class="desteYigin" id="desteYigin" onclick="destedenCek()">
+            <i></i><i></i><i></i><span id="desteSayi">0</span>
+          </div>
+          <div class="etiket">deste</div>
+        </div>
+        <div class="yigin">
+          <div class="atilanYigin" id="atilanYigin" onclick="atilandanCek()"></div>
+          <div class="etiket">atılan</div>
+        </div>
+      </div>
+      <div class="gruplar" id="gruplar"></div>
+    </div>
+
+    <div class="elim">
+      <div class="elimUst"><span id="elimBaslik">Elin</span><span id="elimSayi"></span></div>
+      <div id="elim"></div>
+    </div>
+
+    <div id="acPanel" class="acPanel gizle"></div>
+    <div id="aksiyon" class="aksiyon"></div>
+    <div class="mesaj" id="mesaj"></div>
+    <div class="ipucu" id="yardim"></div>
+  </div>
 </div>
+
+<div class="hata" id="hataKutu"></div>
+<div id="katman" class="katman gizle"><div class="kutu" id="katmanKutu"></div></div>
+
 <script>
-// ==== MOTOR (arayüzden bağımsız) ====
-// 106 taş: id 0..103 renkli (renk = floor(id/26), değer = (id%26)%13+1), 104-105 sahte okey.
-// Gösterge: bir taş. Okey = göstergenin bir büyüğü, aynı renkte. Sahte okey ve okey "joker" gibi kullanılır.
-// Oyuncu sayısı 4 (sen + 3 bot). El: 14 taş (başlayan 15). Açma: 101 puan (seri/küme). İşleme: açtıktan sonra masadaki gruplara.
-// Puan: bitiren -101, açmayan 202, açmış rakip elinde kalan toplam (okey 101). Toplam 101'i geçen kaybeder.
-const RENKLER_O = ['r', 'b', 'g', 'y'];
-const AD_O = { r: 'Sen', b: 'Mavi', g: 'Yeşil', y: 'Sarı' };
-
-function karistirO(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function tasO(id) {
-  if (id >= 104) return { id, sahte: true, renk: -1, val: 0 };
-  return { id, sahte: false, renk: Math.floor(id / 26), val: (id % 26) % 13 + 1 };
+/* =================== bağlantı =================== */
+let CFG=null, SB=null, KANAL=null, MASA=null, D=null, YUKLENIYOR=false, OTO=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function cfgAl(){ if(!CFG) CFG=window.ARI_CIFTLIK||window.ARI_OKEY||null; return CFG }
+function hata(m){ const e=$('hataKutu'); e.textContent=m||''; e.classList.add('on'); clearTimeout(hata._t); hata._t=setTimeout(()=>e.classList.remove('on'),4200) }
+async function rpc(ad,body){ if(!cfgAl()) throw new Error('Oturum yok. Oyunu uygulamadan aç.');
+  const r=await fetch(CFG.url+'/rest/v1/rpc/'+ad,{method:'POST',headers:{apikey:CFG.anon,Authorization:'Bearer '+CFG.token,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok) throw new Error((j&&(j.message||j.hint||j.details))||('Hata '+r.status));
+  return j;
 }
+function islemYap(fn){ if(YUKLENIYOR) return; YUKLENIYOR=true; fn().then(()=>yenile()).catch(e=>hata(e.message)).finally(()=>{YUKLENIYOR=false}) }
 
-// Yeni el. oyuncular: el (taş nesneleri), acik (bool), puan
-function yeniEl(gostergeTas, eski) {
-  const deste = [];
-  for (let i = 0; i < 106; i++) if (i !== gostergeTas.id) deste.push(i);
-  karistirO(deste);
-  const d = {
-    gosterge: gostergeTas,
-    okeyVal: (gostergeTas.val % 13) + 1,
-    okeyRenk: gostergeTas.renk,
-    deste: deste.map(tasO),
-    atilan: [],
-    masa: [],        // açılmış gruplar: {tip:'s'|'k', ...}
-    oyuncular: [],
-    bitti: false, sonuc: null
-  };
-  return d;
+/* =================== taş yardımcıları =================== */
+const RENK_AD=['Kırmızı','Mavi','Yeşil','Sarı'];
+function tasNesne(id){ id=Number(id); if(id>=104) return {id,sahte:true,renk:-1,deger:0};
+  return {id,sahte:false,renk:Math.floor(id/26),deger:(id%26)%13+1} }
+let OKEY=-1;
+const okeyMi=id=>!tasNesne(id).sahte && (id===OKEY||id===OKEY+13);
+const jokerMi=id=>tasNesne(id).sahte||okeyMi(id);
+function tasHtml(id,ek){
+  const t=tasNesne(id), okey=okeyMi(id);
+  const cls='tas'+(t.sahte?' sahte':' r'+t.renk)+(okey?' okey':'')+((ek&&ek.sec)?' sec':'');
+  const st=(ek&&ek.stil)?' style="'+ek.stil+'"':'';
+  const yazi=t.sahte?'★':t.deger;
+  return '<button class="'+cls+'"'+st+' onclick="'+(ek&&ek.tik?ek.tik:'tasTik')+'('+id+')">'+yazi+
+    '<span class="nokta"></span>'+(okey?'<span class="kucuk">okey</span>':'')+'</button>';
 }
-
-function yeniOyunO() {
-  const D = { el: 0, toplam: { r: 0, b: 0, g: 0, y: 0 }, bitti: false, kazanan: null, sira: 0, dagitimci: 0, s: null };
-  yeniEliDagit(D);
-  return D;
-}
-
-function yeniEliDagit(D) {
-  let g;
-  do { g = tasO(Math.floor(Math.random() * 104)); } while (g.sahte);
-  const H = yeniEl(g);
-  H.oyuncular = RENKLER_O.map((c, k) => ({ renk: c, insan: c === 'r', el: [], acik: false }));
-  // başlayana 15, diğerlerine 14
-  const baslayan = (D.dagitimci + 1) % 4;
-  for (let k = 0; k < 4; k++) {
-    const n = (k === baslayan) ? 15 : 14;
-    H.oyuncular[k].el = H.deste.splice(0, n);
+function tasAdi(id){ const t=tasNesne(id); return t.sahte?'Sahte okey':RENK_AD[t.renk]+' '+t.deger }
+function grupDeger(ids,tip){
+  if(!ids.length) return null;
+  const W=jokerMi;
+  if(tip==='cift'){
+    if(ids.length!==2) return null;
+    if(W(ids[0])||W(ids[1])) return 0;
+    const a=tasNesne(ids[0]),b=tasNesne(ids[1]);
+    return (a.renk===b.renk&&a.deger===b.deger)?0:null;
   }
-  H.sira = baslayan;
-  H.oyunTur = 0;
-  D.s = H;
-  D.sira = baslayan;
-}
-
-const isOkey = (H, t) => !t.sahte && t.renk === H.okeyRenk && t.val === H.okeyVal;
-const isWild = (H, t) => t.sahte || isOkey(H, t);
-
-// Aday gruplar: seri (aynı renk ardışık, en az 3) ve küme (aynı değer, farklı renk, 3-4)
-function adaylar(H, el) {
-  const w = el.filter((t) => isWild(H, t));
-  const n = el.filter((t) => !isWild(H, t));
-  const out = [];
-  for (let c = 0; c < 4; c++) for (let s = 1; s <= 13; s++) {
-    let wuse = 0, ids = [], sum = 0, used = new Set();
-    for (let L = 1; s + L - 1 <= 13; L++) {
-      const v = s + L - 1;
-      const bul = n.find((t) => t.renk === c && t.val === v && !used.has(t.id));
-      if (bul) { used.add(bul.id); ids.push(bul.id); }
-      else { if (wuse >= w.length) break; ids.push(w[wuse].id); wuse++; }
-      sum += v;
-      if (L >= 3) out.push({ tip: 's', c, lo: s, hi: v, ids: ids.slice(), sum, ad: 's' });
-    }
+  const gercek=ids.filter(x=>!W(x));
+  if(!gercek.length) return null;
+  if(new Set(ids).size!==ids.length) return null;
+  if(tip==='seri'){
+    const n=ids.length; if(n<3||n>13) return null;
+    const renk=tasNesne(gercek[0]).renk;
+    if(gercek.some(x=>tasNesne(x).renk!==renk)) return null;
+    const vals=gercek.map(x=>tasNesne(x).deger);
+    if(new Set(vals).size!==vals.length) return null;
+    const lo=Math.min(...vals),hi=Math.max(...vals);
+    if(hi-lo+1>n) return null;
+    const ekstra=n-(hi-lo+1);
+    if(ekstra>(lo-1)+(13-hi)) return null;
+    const bas=lo-Math.min(ekstra,lo-1);
+    return n*bas+n*(n-1)/2;
   }
-  for (let v = 1; v <= 13; v++) {
-    const ayni = n.filter((t) => t.val === v);
-    const renkler = [...new Set(ayni.map((t) => t.renk))];
-    for (let k = 3; k <= 4; k++) {
-      // gerçek taşlarla ve eksikleri joker ile
-      for (let mask = 0; mask < (1 << renkler.length); mask++) {
-        const secili = renkler.filter((_, i) => mask & (1 << i));
-        const eksik = k - secili.length;
-        if (secili.length > k || eksik < 0 || eksik > w.length) continue;
-        const ids = secili.map((r) => ayni.find((t) => t.renk === r).id);
-        for (let x = 0; x < eksik; x++) ids.push(w[x].id);
-        if (ids.length === k) out.push({ tip: 'k', v, ids, sum: v * k, ad: 'k' });
-      }
-    }
-  }
-  return out;
-}
-
-// En yüksek toplamlı ayrık grup kombinasyonu (rastgele denemelerle)
-function enIyiAcilis(H, el) {
-  const cand = adaylar(H, el);
-  let en = { sum: 0, gruplar: [] };
-  for (let deneme = 0; deneme < 60; deneme++) {
-    const sirali = cand.slice().sort((a, b) => (b.sum + Math.random() * 6) - (a.sum + Math.random() * 6));
-    const kullanilan = new Set();
-    const secilen = [];
-    let top = 0;
-    for (const g of sirali) {
-      if (g.ids.some((id) => kullanilan.has(id))) continue;
-      g.ids.forEach((id) => kullanilan.add(id));
-      secilen.push(g); top += g.sum;
-    }
-    if (top > en.sum) en = { sum: top, gruplar: secilen };
-  }
-  return en;
-}
-
-// Masa grubuna taş işleme: seriye uçtan, kümeye yeni renk
-function masayaUyar(H, t) {
-  for (const g of H.masa) {
-    if (g.tip === 's' && !isWild(H, t) && t.renk === g.c) {
-      if (t.val === g.lo - 1 && g.lo > 1) { g.lo -= 1; return g; }
-      if (t.val === g.hi + 1 && g.hi < 13) { g.hi += 1; return g; }
-    }
-    if (g.tip === 'k' && !isWild(H, t) && t.val === g.v && g.renkler.length < 4 && !g.renkler.includes(t.renk)) {
-      g.renkler.push(t.renk); return g;
-    }
+  if(tip==='kume'){
+    const n=ids.length; if(n<3||n>4) return null;
+    const deger=tasNesne(gercek[0]).deger;
+    if(gercek.some(x=>tasNesne(x).deger!==deger)) return null;
+    const renkler=new Set(gercek.map(x=>tasNesne(x).renk));
+    if(renkler.size!==gercek.length) return null;
+    if(renkler.size+(n-gercek.length)!==n) return null;
+    return deger*n;
   }
   return null;
 }
 
-// Çift adayları: aynı renk ve değer iki taş (sahte okey eş olabilir)
-function ciftAdaylar(H, el) {
-  const w = el.filter((x) => isWild(H, x)), n = el.filter((x) => !isWild(H, x));
-  const out = [];
-  for (const a of n) for (const b of n) if (a.id < b.id && a.renk === b.renk && a.val === b.val) out.push({ ids: [a.id, b.id], v: a.val, c: a.renk });
-  for (const a of n) for (const x of w) out.push({ ids: [a.id, x.id], v: a.val, c: a.renk });
-  return out;
-}
+/* =================== ekran durumu =================== */
+let sec=[], mod='el', bekleyen=[], sonElNo=null;
+function secTemizle(){ sec=[]; mod='el'; bekleyen=[] }
 
-// Açma: 101 puanlık grup kombinasyonu ya da 5 çift
-function ac(H, o) {
-  const en = enIyiAcilis(H, o.el);
-  if (en.sum >= 101) {
-    for (const g of en.gruplar) {
-      const taslar = g.ids.map((id) => o.el.find((x) => x.id === id));
-      if (g.tip === 's') H.masa.push({ tip: 's', c: g.c, lo: g.lo, hi: g.hi });
-      else H.masa.push({ tip: 'k', v: g.v, renkler: [...new Set(taslar.filter((x) => !isWild(H, x)).map((x) => x.renk))] });
-    }
-    const kullan = new Set(en.gruplar.flatMap((g) => g.ids));
-    o.el = o.el.filter((x) => !kullan.has(x.id));
-    o.acik = true; o.acikCift = false;
-    return true;
+async function yenile(){
+  if(!MASA||!cfgAl()) return;
+  try{
+    const d=await rpc('okey101_durum',{p_masa:MASA});
+    D=d; OKEY=d.oyun&&d.oyun.okey!=null?Number(d.oyun.okey):-1;
+    if(sonElNo!==null&&sonElNo!==d.masa.el_no){ secTemizle() }
+    sonElNo=d.masa.el_no;
+    if(d.el&&d.el.length){ const varOlan=d.el.map(Number); sec=sec.filter(x=>varOlan.includes(Number(x))) }
+    $('oturumYok').classList.add('gizle'); $('lobi').classList.add('gizle'); $('masaEkran').classList.remove('gizle');
+    $('kodKutu').classList.remove('gizle'); $('odaKod').textContent=d.masa.kod;
+    ciz(); ozetKontrol();
+    if(d.masa.durum==='bekliyor') cizLobi();
+    otoKontrol();
+  }catch(e){
+    if(String(e.message).indexOf('Bu masada değilsin')>=0||String(e.message).indexOf('Masa bulunamadı')>=0){
+      localStorage.removeItem('okey101_masa'); MASA=null; lobiGoster();
+    } else hata(e.message);
   }
-  // Çift açılışı: en az 5 ayrık çift
-  const cift = ciftAdaylar(H, o.el).sort((a, b) => b.v - a.v);
-  const kul = new Set(); const secilen = [];
-  for (const c of cift) {
-    if (c.ids.some((id) => kul.has(id))) continue;
-    c.ids.forEach((id) => kul.add(id));
-    secilen.push(c);
-    if (secilen.length === 5) break;
-  }
-  if (secilen.length < 5) return false;
-  for (const c of secilen) H.masa.push({ tip: 'c', v: c.v, c: c.c });
-  o.el = o.el.filter((x) => !kul.has(x.id));
-  o.acik = true; o.acikCift = true;
-  return true;
 }
 
-// Açtıktan sonra eldeki taşları masaya işle
-function isle(H, o) {
-  let degisti = true, sayi = 0;
-  while (degisti && o.acik) {
-    degisti = false;
-    for (const t of o.el.slice()) {
-      if (isWild(H, t)) continue;
-      if (masayaUyar(H, t)) { o.el = o.el.filter((x) => x.id !== t.id); degisti = true; sayi++; }
-    }
-  }
-  return sayi;
+/* takılan oyuncunun sırası 2 dakikada otomatik katlanır */
+function otoKontrol(){
+  if(OTO||!D||D.masa.durum!=='oynaniyor') return;
+  const g=D.masa.guncelleme?new Date(D.masa.guncelleme).getTime():0;
+  if(!g||Date.now()-g<125000) return;
+  OTO=true;
+  rpc('okey101_otomatik',{p_masa:MASA}).catch(()=>{}).finally(()=>setTimeout(()=>{OTO=false},9000));
 }
 
-// Bir taşın bu el için değeri (atma önceliği için): joker ve okey yüksek sayılır
-const tasPuan = (H, t) => (isWild(H, t) ? 101 : t.val);
-
-// Eldeki taşlardan en iyi grupta olmayan en yüksek taşı at
-function atilacakBot(H, el) {
-  const en = enIyiAcilis(H, el);
-  const kulla = new Set(en.gruplar.flatMap((g) => g.ids));
-  const bos = el.filter((t) => !kulla.has(t.id) && !isWild(H, t));
-  const hedef = bos.length ? bos.sort((a, b) => tasPuan(H, b) - tasPuan(H, a))[0] : el.slice().sort((a, b) => tasPuan(H, a) - tasPuan(H, b))[0];
-  return hedef;
+/* =================== lobi =================== */
+function lobiGoster(){
+  $('lobi').classList.remove('gizle'); $('masaEkran').classList.add('gizle'); $('kodKutu').classList.add('gizle');
+  $('lobiForm').classList.remove('gizle'); $('odaLobi').classList.add('gizle');
+  const kayit=localStorage.getItem('okey101_masa');
+  $('devamKutu').innerHTML=kayit?'<button class="btn ikincil" onclick="masayaDon()">Son masaya dön</button>':'';
+  if(!cfgAl()){ $('lobi').classList.add('gizle'); $('oturumYok').classList.remove('gizle'); }
 }
-
-// Bot çekme: atılan taşı mı alsın?
-function atilaniAlsinMi(H, o) {
-  const ust = H.atilan[H.atilan.length - 1];
-  if (!ust) return false;
-  const once = enIyiAcilis(H, o.el).sum;
-  const sonra = enIyiAcilis(H, o.el.concat([ust])).sum;
-  if (!o.acik) return sonra >= 101 && sonra > once;
-  return !!masayaUyarBakis(H, ust);
-}
-function masayaUyarBakis(H, t) { return H.masa.some((g) => (g.tip === 's' && !isWild(H, t) && t.renk === g.c && (t.val === g.lo - 1 || t.val === g.hi + 1)) || (g.tip === 'k' && !isWild(H, t) && t.val === g.v && g.renkler.length < 4 && !g.renkler.includes(t.renk))); }
-
-// Bitiş tipleri (standart puanlama tablosu):
-// normal: bitiren -101, açmış rakip taş×1, açamayan 202
-// kafa: bitiren -202, açmış rakip taş×1, açamayan 404 (son çekilen taşı oynamadan atarak biter)
-// cift: bitiren -202, açmış rakip taş×2, açamayan 404 (çiftle açılmış elde biter)
-// okey: bitiren -202, açmış rakip taş×2, açamayan 404 (son taş okey)
-// okeykafa: bitiren -404, açmış rakip taş×2, açamayan 808
-// ciftokey: bitiren -404, açmış rakip taş×4, açamayan 808
-// sonAtilan: son atılan taş; kafaMi: el son çekilen taşla bitti mi (diğer taşlar zaten yerleşmiş)
-function finishTip(H, o, sonAtilan, kafaMi) {
-  const okey = !!(sonAtilan && isWild(H, sonAtilan));
-  if (kafaMi) return okey ? 'okeykafa' : 'kafa';
-  if (o.acikCift && okey) return 'ciftokey';
-  if (okey) return 'okey';
-  if (o.acikCift) return 'cift';
-  return 'normal';
-}
-const TIP_TABLO = {
-  normal:   { ben: -101, carpan: 1, acmayan: 202 },
-  kafa:     { ben: -202, carpan: 1, acmayan: 404 },
-  cift:     { ben: -202, carpan: 2, acmayan: 404 },
-  okey:     { ben: -202, carpan: 2, acmayan: 404 },
-  okeykafa: { ben: -404, carpan: 2, acmayan: 808 },
-  ciftokey: { ben: -404, carpan: 4, acmayan: 808 }
-};
-
-// El sonu puanı (tabloya göre)
-function elSonu(D, bitiren, tip) {
-  tip = tip || 'normal';
-  const H = D.s, T = TIP_TABLO[tip];
-  const puan = { r: 0, b: 0, g: 0, y: 0 };
-  for (const o of H.oyuncular) {
-    if (o.renk === bitiren.renk) { puan[o.renk] = T.ben; continue; }
-    if (!o.acik) { puan[o.renk] = T.acmayan; continue; }
-    puan[o.renk] = o.el.reduce((s, x) => s + (isWild(H, x) ? 101 : x.val), 0) * T.carpan;
-  }
-  for (const k of RENKLER_O) D.toplam[k] += puan[k];
-  if (Object.values(D.toplam).some((v) => v >= 101)) {
-    D.bitti = true;
-    D.kazanan = RENKLER_O.reduce((en, k) => (D.toplam[k] < D.toplam[en] ? k : en), RENKLER_O[0]);
-  }
-  D.sonPuan = puan; D.sonTip = tip;
-  return puan;
-}
-
-// Deste bitince atılanın son taşı hariç hepsini karıştırıp desteye koy
-function desteyiYenile(H) {
-  if (H.atilan.length <= 1) return;
-  const ust = H.atilan.pop();
-  H.deste = karistirO(H.atilan.splice(0));
-  H.atilan = [ust];
-}
-
-// Tur ilerlet: bir oyuncunun tam turu (çek, aç, işle, at). Dönüş: 'bitti' | 'devam'
-function botTurO(D) {
-  const H = D.s;
-  const o = H.oyuncular[D.sira];
-  // Çek
-  let cekilen = null;
-  if (H.atilan.length && atilaniAlsinMi(H, o)) { cekilen = H.atilan[H.atilan.length - 1]; o.el.push(H.atilan.pop()); }
-  else {
-    if (H.deste.length === 0) desteyiYenile(H);
-    if (H.deste.length === 0) return 'berabere';   // ne deste ne atılan kaldı: el berabere
-    o.el.push(H.deste.shift());
-  }
-  // Aç ve işle
-  if (!o.acik) ac(H, o);
-  if (o.acik) isle(H, o);
-  if (o.el.length === 0) { elSonu(D, o, finishTip(H, o, null, false)); return 'bitti'; }
-  // At
-  const at = atilacakBot(H, o.el);
-  o.el = o.el.filter((t) => t.id !== at.id);
-  H.atilan.push(at);
-  // Kafa: çekilen taş dışında elde taş kalmadıysa ve o taşı atıyorsa
-  const kafaMi = !!cekilen && o.el.length === 0 && at.id === cekilen.id;
-  if (o.el.length === 0) { elSonu(D, o, finishTip(H, o, at, kafaMi)); return 'bitti'; }
-  return 'devam';
-}
-// ==== MOTOR SONU ====
-
-// ==== ARAYÜZ ====
-const elDurum = document.getElementById('durum');
-const elGosterge = document.getElementById('gosterge');
-const elEl = document.getElementById('el');
-const elMasa = document.getElementById('masa');
-const elIslem = document.getElementById('islemler');
-const elPuan = document.getElementById('puan');
-const RENK_AD = ['Kırmızı', 'Mavi', 'Yeşil', 'Sarı'];
-const RENK_HEX = ['#d93a2b', '#2d6cdf', '#2bb34a', '#e2a81a'];
-let D = null, secili = null, cekti = false, meşgul = false, bekleyen = null, cekilenId = null;
-
-function tasHtml(t, ekstra) {
-  const sahte = t.sahte;
-  const okey = !sahte && isOkey(D.s, t);
-  const cls = 'tas' + (okey ? ' okey' : '') + (secili === t.id ? ' secili' : '') + (sahte ? ' sahte' : '');
-  const renkStil = sahte ? '' : 'color:' + RENK_HEX[t.renk] + ';';
-  const yazi = sahte ? '★' : t.val;
-  return '<button class="' + cls + '" style="' + renkStil + '" onclick="' + (ekstra || 'tasSec') + '(' + t.id + ')">' + yazi +
-    (okey ? '<small>okey</small>' : '') + '</button>';
-}
-
-function elCiz() {
-  const o = D.s.oyuncular[0];
-  const sirali = o.el.slice().sort((a, b) => (a.renk - b.renk) || (a.val - b.val));
-  elEl.innerHTML = sirali.map((t) => tasHtml(t)).join('');
-}
-
-function masaCiz() {
-  const H = D.s;
-  const gost = H.gosterge;
-  elGosterge.innerHTML = 'Gösterge: <span style="color:' + RENK_HEX[gost.renk] + '">' + gost.val + '</span> · Okey: <b>' + H.okeyVal + '</b>' +
-    ' <span style="color:' + RENK_HEX[H.okeyRenk] + '">' + RENK_AD[H.okeyRenk] + '</span>';
-  const grup = H.masa.map((g) => g.tip === 's'
-    ? '<div class="grup">Seri ' + RENK_AD[g.c] + ': ' + g.lo + '–' + g.hi + '</div>'
-    : g.tip === 'c'
-      ? '<div class="grup">Çift ' + g.v + ' (' + RENK_AD[g.c] + ')</div>'
-      : '<div class="grup">Küme ' + g.v + ': ' + g.renkler.map((r) => RENK_AD[r]).join(', ') + '</div>').join('');
-  elMasa.innerHTML = grup || '<div class="muted">Masada henüz grup yok</div>';
-  const ust = H.atilan[H.atilan.length - 1];
-  elPuan.innerHTML = '<div class="muted">Deste: ' + H.deste.length + ' · Atılan üstte: ' + (ust ? (ust.sahte ? '★' : ust.val) : '—') + '</div>' +
-    '<div class="muted">Toplam puan: ' + ['r','b','g','y'].map((k) => AD_O[k] + ' ' + D.toplam[k]).join(' · ') + '</div>';
-}
-
-function durumYaz(m) {
-  if (D.bitti) { elDurum.innerHTML = '🏆 Oyun bitti. Kazanan: ' + AD_O[D.kazanan] + ' (en düşük puan)'; return; }
-  const o = D.s.oyuncular[D.sira];
-  elDurum.textContent = m || (o.insan ? 'Sıra sende' : AD_O[o.renk] + ' oynuyor…');
-}
-
-function butonlar(liste) {
-  elIslem.innerHTML = '';
-  liste.forEach(([yazi, fn, dis]) => {
-    const b = document.createElement('button');
-    b.className = 'btn'; b.textContent = yazi; b.disabled = !!dis; b.onclick = fn;
-    elIslem.appendChild(b);
+async function masaKur(){
+  const el=Number(document.querySelector('#elSecim button.on').dataset.el)||11;
+  islemYap(async()=>{
+    const r=await rpc('okey101_masa_olustur',{p_ad:(cfgAl()&&CFG.nick)||'Oyuncu',p_el:el});
+    MASA=r.masa_id; localStorage.setItem('okey101_masa',MASA); secTemizle(); kanalKur();
   });
 }
+async function masayaKatil(){
+  const kod=($('katilKod').value||'').replace(/\D/g,'');
+  if(kod.length!==6) return hata('6 haneli oda kodunu yaz.');
+  islemYap(async()=>{
+    const r=await rpc('okey101_masaya_katil',{p_kod:kod,p_ad:(cfgAl()&&CFG.nick)||'Oyuncu'});
+    MASA=r.masa_id; localStorage.setItem('okey101_masa',MASA); secTemizle(); kanalKur();
+  });
+}
+async function masayaDon(){ const k=localStorage.getItem('okey101_masa'); if(!k) return lobiGoster(); MASA=k; secTemizle(); kanalKur(); await yenile(); }
+async function ayril(){
+  if(!MASA) return;
+  try{ await rpc('okey101_masadan_ayril',{p_masa:MASA}); }catch(e){ hata(e.message); return }
+  localStorage.removeItem('okey101_masa'); MASA=null; kanalKapat(); lobiGoster();
+}
+async function baslat(){
+  islemYap(async()=>{ await rpc('okey101_baslat',{p_masa:MASA}); });
+}
+document.querySelectorAll('#elSecim button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#elSecim button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+});
 
-function tasSec(id) {
-  if (meşgul || D.sira !== 0 || D.bitti) return;
-  secili = (secili === id) ? null : id;
-  elCiz(); islemleriCiz();
+/* =================== realtime =================== */
+function kanalKapat(){ if(KANAL){ try{SB.removeChannel(KANAL)}catch(e){} KANAL=null } }
+function kanalKur(){
+  if(!cfgAl()||!window.supabase||!MASA) return;
+  kanalKapat();
+  try{
+    if(!SB) SB=window.supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:false}});
+    SB.realtime.setAuth(CFG.token);
+    KANAL=SB.channel('okey101-'+MASA)
+      .on('postgres_changes',{event:'*',schema:'public',table:'okey101_masalar',filter:'id=eq.'+MASA},()=>yenile())
+      .on('postgres_changes',{event:'*',schema:'public',table:'okey101_koltuklar',filter:'masa_id=eq.'+MASA},()=>yenile())
+      .subscribe();
+  }catch(e){}
+}
+setInterval(()=>{ if(MASA && document.visibilityState==='visible') yenile() }, 2600);
+
+/* =================== çizim =================== */
+function oyuncu(k){ return (D.oyun.oyuncular||[]).find(x=>Number(x.koltuk)===k) }
+function koltukAdi(k){ const x=(D.koltuklar||[]).find(y=>Number(y.koltuk)===k); return x?x.ad:'Oyuncu' }
+function siraBenimMi(){ return D.masa.durum==='oynaniyor' && Number(D.oyun.sira)===Number(D.benim) }
+
+function ciz(){
+  if(!D) return;
+  const o=D.oyun||{}, durum=D.masa.durum;
+  $('altBaslik').textContent = durum==='bekliyor' ? 'Oyuncular bekleniyor' :
+    durum==='bitti' ? 'Oyun bitti' : ('El '+D.masa.el_no+' / '+D.masa.el_sayisi);
+  cizRakipler();
+  if(durum==='bekliyor'){ $('masaEkran').classList.add('gizle'); return }
+  $('masaEkran').classList.remove('gizle');
+
+  // gösterge / okey
+  $('gostergeTas').innerHTML = o.gosterge!=null?tasHtml(o.gosterge,{tik:'bosTik'}):'';
+  $('okeyYazi').textContent = o.okey!=null ? (RENK_AD[Math.floor(o.okey/26)]+' '+((o.okey%26)%13+1)) : '—';
+  $('desteSayi').textContent = o.deste_sayi!=null?o.deste_sayi:'0';
+
+  // atılan
+  const at=o.atilan||[];
+  const ust=at.length?at[at.length-1]:null;
+  $('atilanYigin').innerHTML = ust!=null?tasHtml(ust,{tik:'bosTik'}):'<div class="bos">boş</div>';
+
+  // gruplar
+  const masa=o.masa||[];
+  $('gruplar').innerHTML = masa.length? masa.map((g,i)=>{
+    const benim=Number(g.koltuk)===Number(D.benim);
+    const ek=(mod==='isle'&&benim)?'<button class="isle" onclick="isleTik('+i+')">＋</button>':'';
+    const taslar=(g.taslar||[]).slice().sort((a,b)=>{
+      const ta=tasNesne(a),tb=tasNesne(b);
+      if(ta.sahte) return 1; if(tb.sahte) return -1; return ta.deger-tb.deger;
+    });
+    return '<div class="grup'+(benim?' benim':'')+'">'+ek+'<div class="sahip">'+esc(koltukAdi(Number(g.koltuk)))+
+      ' · '+(g.tip==='seri'?'seri':g.tip==='kume'?'küme':'çift')+'</div><div class="grupTaslar">'+
+      taslar.map(id=>tasHtml(id,{tik:'bosTik'})).join('')+'</div></div>';
+  }).join('') : '<div class="bos">Masa henüz açılmadı</div>';
+
+  // elim
+  const el=(D.el||[]).map(Number);
+  const sirali=el.slice().sort((a,b)=>{
+    const ta=tasNesne(a),tb=tasNesne(b);
+    if(ta.sahte!==tb.sahte) return ta.sahte?1:-1;
+    if(ta.renk!==tb.renk) return ta.renk-tb.renk;
+    return ta.deger-tb.deger;
+  });
+  $('elim').innerHTML = sirali.map(id=>tasHtml(id,{sec:sec.includes(id)})).join('') || '<div class="bos">Elin boş</div>';
+  $('elimSayi').textContent = el.length+' taş';
+  $('elimBaslik').textContent = siraBenimMi()?(o.asama==='cek'?'Sıra sende — taş çek':'Sıra sende — taş at'):'Elin';
+
+  cizAksiyon();
+  $('mesaj').textContent = (o.mesaj||'')+(mod==='ac'?' · Açma modu':mod==='isle'?' · İşleme modu':'');
+  $('yardim').textContent = durum==='bitti'?'Yeni masa kurup tekrar oynayabilirsin.':
+    (Number(o.sira)===Number(D.benim)?'':'Sıranı bekle. İstersen katlanabilirsin.');
+  if(durum==='bitti') kazananKatman();
 }
 
-function islemleriCiz() {
-  const o = D.s.oyuncular[0];
-  const H = D.s;
-  if (!cekti) {
-    const ust = H.atilan[H.atilan.length - 1];
-    butonlar([
-      ['Desteden çek', () => cek('deste'), H.deste.length === 0 && !ust],
-      ['Atılanı al', () => cek('atilan'), !ust]
-    ]);
-    return;
+function cizRakipler(){
+  const oyuncular=(D.oyun&&D.oyun.oyuncular)||[];
+  const benim=Number(D.benim);
+  $('rakipler').innerHTML=oyuncular.filter(x=>Number(x.koltuk)!==benim).map(x=>{
+    const sira=Number(D.oyun.sira)===Number(x.koltuk)&&D.masa.durum==='oynaniyor';
+    const n=Number(x.el_sayi||0);
+    return '<div class="rakip'+(sira?' sira':'')+(x.katladi?' kat':'')+'"><div class="ad">'+esc(x.ad)+'</div>'+
+      '<div class="mini">'+'<i></i>'.repeat(Math.min(4,Math.max(1,Math.ceil(n/6))))+'</div>'+
+      '<div class="sayi">'+n+' taş</div>'+
+      (x.acik?'<div class="rozet">açtı</div>':'')+(x.katladi?'<div class="rozet altin">katladı</div>':'')+
+      '<div class="sayi">'+Number(x.puan||0)+' puan</div></div>';
+  }).join('');
+}
+
+function cizLobi(){
+  const ks=D.koltuklar||[];
+  $('masaEkran').classList.add('gizle');
+  $('lobi').classList.remove('gizle'); $('kodKutu').classList.remove('gizle');
+  $('lobiForm').classList.add('gizle');
+  const box=$('odaLobi'); box.classList.remove('gizle');
+  const sahip=String(D.masa.sahip)===String((cfgAl()||{}).uid);
+  box.innerHTML='<div class="panel"><h2>Oda '+esc(D.masa.kod)+'</h2>'+
+    '<div class="ipucu">Bu kodu arkadaşlarına gönder. En az 2 kişi olunca başlat.</div>'+
+    ks.map(k=>'<div class="seatSatir"><span>'+(Number(k.koltuk)===Number(D.benim)?'<span class="noktaSira"></span>':'')+esc(k.ad)+'</span><span style="font-size:12px;color:#9fc2b4">'+k.puan+' puan</span></div>').join('')+
+    '<div style="display:flex;gap:6px;margin-top:12px">'+
+    (sahip?'<button class="btn yesil" style="flex:1" onclick="baslat()"'+(ks.length<2?' disabled':'')+'>Oyunu başlat</button>':'')+
+    '<button class="btn ikincil" onclick="ayril()">Ayrıl</button></div></div>';
+}
+
+function cizAksiyon(){
+  const o=D.oyun||{}, durum=D.masa.durum, benim=Number(D.benim);
+  if(durum==='bitti'){ $('aksiyon').innerHTML='<button class="btn" onclick="yeniMasa()">Yeni masa</button>'; return }
+  if(durum==='bekliyor'){ $('aksiyon').innerHTML=''; return }
+  const sira=Number(o.sira)===benim;
+  const acik=(oyuncu(benim)||{}).acik;
+  const bit=[];
+  if(sira && o.asama==='cek'){
+    bit.push('<button class="btn yesil" onclick="destedenCek()">Desteden çek</button>');
+    bit.push('<button class="btn ikincil" onclick="atilandanCek()"'+(o.atilan&&o.atilan.length?'':' disabled')+'>Atılanı al</button>');
   }
-  butonlar([
-    ['Aç', () => dene(() => ac(H, o), 'Açamadın: 101 puan ya da 5 çift gerekir.'), o.acik],
-    ['İşle', () => { const n = isle(H, o); elCiz(); masaCiz(); if (o.el.length === 0) { bitenEl(o, null, false); return; } durumYaz(n ? n + ' taş işlendi.' : 'İşlenecek taş yok.'); islemleriCiz(); }, !o.acik],
-    ['At', () => at(), secili === null]
-  ]);
-}
-
-function dene(f, hataMesaji) {
-  if (f()) { durumYaz('Açtın!'); elCiz(); masaCiz(); islemleriCiz(); }
-  else durumYaz(hataMesaji);
-}
-
-function cek(kaynak) {
-  const H = D.s, o = H.oyuncular[0];
-  if (kaynak === 'atilan') { cekilenId = H.atilan[H.atilan.length - 1].id; o.el.push(H.atilan.pop()); }
-  else {
-    if (H.deste.length === 0) desteyiYenile(H);
-    if (H.deste.length === 0) { berabereEl(); return; }
-    const c = H.deste.shift(); cekilenId = c.id; o.el.push(c);
+  if(sira && o.asama==='at'){
+    if(!acik) bit.push('<button class="btn" onclick="acBasla()">Aç</button>');
+    else bit.push('<button class="btn ikincil" onclick="isleBasla()">İşle</button>');
+    bit.push('<button class="btn kirmizi" onclick="tasAt()"'+(sec.length===1?'':' disabled')+'>At</button>');
   }
-  cekti = true;
-  elCiz(); masaCiz(); islemleriCiz();
-  durumYaz('Bir taş at ya da aç/işle.');
+  if(!acik && (oyuncu(benim)||{}).katladi!==true) bit.push('<button class="btn ikincil" onclick="katla()">Katla</button>');
+  $('aksiyon').innerHTML=bit.join('');
+  cizAcPanel();
 }
 
-function at() {
-  if (secili === null) return;
-  const H = D.s, o = H.oyuncular[0];
-  const t = o.el.find((x) => x.id === secili);
-  if (!t) return;
-  o.el = o.el.filter((x) => x.id !== secili);
-  H.atilan.push(t);
-  secili = null; cekti = false;
-  if (o.el.length === 0) { bitenEl(o, t, t.id === cekilenId); return; }
-  sonrakiSira();
+function cizAcPanel(){
+  const p=$('acPanel');
+  if(mod!=='ac'){ p.classList.add('gizle'); p.innerHTML=''; return }
+  p.classList.remove('gizle');
+  const toplam=bekleyen.reduce((s,g)=>s+(g.deger||0),0);
+  const cift=bekleyen.filter(g=>g.tip==='cift').length;
+  p.innerHTML='<div style="font-size:12px;color:#ffe9a8;text-align:center">Açmak için taş seç, sonra grup türüne bas</div>'+
+    '<div class="grupListe">'+(bekleyen.length?bekleyen.map((g,i)=>'<span class="cip" onclick="bekleyenSil('+i+')">'+
+      (g.tip==='seri'?'seri':g.tip==='kume'?'küme':'çift')+' · '+(g.tip==='cift'?'':g.deger+' p')+' ✕</span>').join(''):
+      '<span class="cip bos">Henüz grup yok</span>')+'</div>'+
+    '<div style="text-align:center;font-size:13px;margin:4px 0 8px">Seçili: <b>'+sec.length+'</b> taş · Toplam: <b>'+toplam+'</b>'+
+      (cift?' · '+cift+' çift':'')+'</div>'+
+    '<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">'+
+    '<button class="btn ikincil" onclick="grupEkle(\'seri\')">Seri</button>'+
+    '<button class="btn ikincil" onclick="grupEkle(\'kume\')">Küme</button>'+
+    '<button class="btn ikincil" onclick="grupEkle(\'cift\')">Çift</button>'+
+    '<button class="btn yesil" onclick="acGonder()"'+(bekleyen.length?'':' disabled')+'>Aç</button>'+
+    '<button class="btn ikincil" onclick="secTemizle();ciz()">Vazgeç</button></div>';
 }
 
-function bitenEl(o, sonTas, kafaMi) {
-  const tip = finishTip(D.s, o, sonTas, !!kafaMi);
-  elSonu(D, o, tip);
-  const adlar = { normal: 'Normal bitiş', kafa: 'Kafa bitişi', cift: 'Çiftten bitiş', okey: 'Okeyle bitiş', okeykafa: 'Okey kafa bitişi', ciftokey: 'Çiftten okey bitişi' };
-  if (D.bitti) { masaCiz(); elCiz(); durumYaz(); elIslem.innerHTML = ''; return; }
-  durumYaz(adlar[tip] + ' · puanlar yazıldı');
-  setTimeout(yeniEliBaslat, 1400);
+/* =================== seçim ve açma =================== */
+function tasTik(id){
+  id=Number(id);
+  if(!D||D.masa.durum!=='oynaniyor') return;
+  if(mod==='ac'||mod==='isle'){
+    const i=sec.indexOf(id); if(i>=0) sec.splice(i,1); else sec.push(id);
+  } else {
+    sec = sec[0]===id?[]:[id];
+  }
+  ciz();
 }
-
-function berabereEl() {
-  durumYaz('Deste bitti, el berabere. Yeni el.');
-  yeniEliBaslat();
+function bosTik(){}
+function acBasla(){ mod='ac'; sec=[]; bekleyen=[]; ciz() }
+function isleBasla(){ mod='isle'; ciz(); if(!sec.length) hata('İşleyeceğin taşı seç, sonra kendi grubundaki ＋ işaretine bas.') }
+function grupEkle(tip){
+  if(!sec.length) return hata('Önce taş seç.');
+  const d=grupDeger(sec,tip);
+  if(d===null) return hata(tip==='seri'?'Seri olmuyor: aynı renkte ardışık en az 3 taş seç (okey eksik taşı tamamlar).':
+    tip==='kume'?'Küme olmuyor: aynı sayıdan farklı renklerde 3-4 taş seç.':
+    'Çift olmuyor: aynı renk ve aynı sayıdan iki taş seç.');
+  if(bekleyen.some(g=>g.tip==='cift')&&tip!=='cift') return hata('Çift açılışında sadece çift kullanılır.');
+  if(tip==='cift'&&bekleyen.some(g=>g.tip!=='cift')) return hata('Çiftler tek başına açılır.');
+  bekleyen.push({tip,taslar:sec.slice(),deger:d}); sec=[]; ciz();
 }
-
-function yeniEliBaslat() {
-  D.dagitimci = (D.dagitimci + 1) % 4;
-  yeniEliDagit(D);
-  cekti = false; secili = null;
-  elCiz(); masaCiz(); islemleriCiz();
-  setTimeout(botlariOynat, 500);
+function bekleyenSil(i){ bekleyen.splice(i,1); ciz() }
+async function acGonder(){
+  if(!bekleyen.length) return;
+  const gruplar=bekleyen.map(g=>({tip:g.tip,taslar:g.taslar}));
+  const cift=bekleyen.filter(g=>g.tip==='cift').length;
+  const toplam=bekleyen.reduce((s,g)=>s+(g.deger||0),0);
+  if(cift===0&&toplam<101) return hata('Açmak için en az 101 puan gerekir. Şu an '+toplam+' puan.');
+  if(cift>0&&cift<5) return hata('Çiftle açmak için en az 5 çift gerekir. Şu an '+cift+' çift.');
+  islemYap(async()=>{ await rpc('okey101_ac',{p_masa:MASA,p_gruplar:gruplar}); secTemizle() });
 }
-
-function sonrakiSira() {
-  D.sira = (D.sira + 1) % 4;
-  D.s.sira = D.sira;
-  elCiz(); masaCiz(); islemleriCiz();
-  setTimeout(botlariOynat, 400);
+function isleTik(index){
+  if(!sec.length) return hata('Önce işleyeceğin taşı seç.');
+  if(sec.length>1) return hata('İşlemek için tek taş seç.');
+  islemYap(async()=>{ await rpc('okey101_isle',{p_masa:MASA,p_meld:index,p_tas:sec[0]}); secTemizle() });
 }
-
-// Sıra bota geçince botları sırayla oynat, insana gelince dur
-function botlariOynat() {
-  if (D.bitti) return;
-  if (D.sira === 0) { durumYaz(); islemleriCiz(); return; }
-  durumYaz(AD_O[D.s.oyuncular[D.sira].renk] + ' oynuyor…');
-  setTimeout(() => {
-    if (D.bitti) return;
-    const sonuc = botTurO(D);
-    masaCiz();
-    if (sonuc === 'bitti') {
-      if (D.bitti) { durumYaz(); elIslem.innerHTML = ''; elCiz(); return; }
-      yeniEliBaslat(); return;
-    }
-    if (sonuc === 'berabere') { berabereEl(); return; }
-    D.sira = (D.sira + 1) % 4; D.s.sira = D.sira;
-    botlariOynat();
-  }, 650);
+function destedenCek(){ if(!siraBenimMi()||D.oyun.asama!=='cek') return; islemYap(async()=>{ await rpc('okey101_cek',{p_masa:MASA,p_kaynak:'deste'}); secTemizle() }) }
+function atilandanCek(){
+  if(!siraBenimMi()||D.oyun.asama!=='cek') return;
+  if(!D.oyun.atilan||!D.oyun.atilan.length) return hata('Atılan taş yok.');
+  islemYap(async()=>{ await rpc('okey101_cek',{p_masa:MASA,p_kaynak:'atilan'}); secTemizle() });
 }
-
-function yeni() {
-  D = yeniOyunO();
-  secili = null; cekti = false;
-  elCiz(); masaCiz(); islemleriCiz();
-  botlariOynat();
+function tasAt(){
+  if(sec.length!==1) return hata('Atmak için tek taş seç.');
+  const id=sec[0];
+  islemYap(async()=>{ await rpc('okey101_at',{p_masa:MASA,p_tas:id}); secTemizle() });
 }
+function katla(){
+  if(!confirm('Bu elden çekilmek istediğine emin misin? Katlanan oyuncu bu eli oynamaz.')) return;
+  islemYap(async()=>{ await rpc('okey101_katla',{p_masa:MASA}); secTemizle() });
+}
+function yeniMasa(){ localStorage.removeItem('okey101_masa'); MASA=null; kanalKapat(); D=null; secTemizle(); katmanKapat(); lobiGoster() }
 
-document.getElementById('yeniBtn').onclick = yeni;
-yeni();
-// ==== ARAYÜZ SONU ====
+/* =================== el özeti / oyun sonu =================== */
+function ozetKontrol(){
+  const o=D.oyun||{}, oz=o.el_ozet;
+  if(!oz||!oz.deltalar) return;
+  const anahtar='okey101_ozet_'+D.masa.id;
+  const gorulen=localStorage.getItem(anahtar);
+  const imza=String(oz.el_no)+'-'+String(D.masa.el_no);
+  if(gorulen===imza) return;
+  localStorage.setItem(anahtar,imza);
+  if(D.masa.durum==='bitti') return;
+  const tipAd={normal:'Normal bitiş',okey:'Okeyle bitiş',elden:'Elden bitiş',elden_okey:'Elden okeyle bitiş'}[oz.tip]||'El bitti';
+  katmanAc('<h3>'+tipAd+'</h3><div class="ipucu">'+esc(koltukAdi(Number(oz.kazanan)))+' eli bitirdi</div>'+
+    oz.deltalar.map(d=>'<div class="satir"><span>'+esc(d.ad)+'</span><b class="'+(d.delta<0?'eksi':'arti')+'">'+
+      (d.delta>0?'+':'')+d.delta+'</b></div>').join('')+
+    '<button class="btn" style="width:100%;margin-top:12px" onclick="katmanKapat()">Devam</button>');
+}
+function kazananKatman(){
+  const o=D.oyun||{}, kazanan=o.kazanan;
+  if(kazanan==null) return;
+  const anahtar='okey101_bitti_'+D.masa.id;
+  if(localStorage.getItem(anahtar)) return;
+  localStorage.setItem(anahtar,'1');
+  const ks=(D.koltuklar||[]).slice().sort((a,b)=>Number(a.puan)-Number(b.puan));
+  katmanAc('<h3>🏆 Oyun bitti</h3><div class="ipucu">En düşük puan kazandı: <b>'+esc(koltukAdi(Number(kazanan)))+'</b></div>'+
+    ks.map((k,i)=>'<div class="satir"><span>'+(i+1)+'. '+esc(k.ad)+'</span><b>'+k.puan+'</b></div>').join('')+
+    '<div style="display:flex;gap:6px;margin-top:12px"><button class="btn" style="flex:1" onclick="yeniMasa()">Yeni masa</button></div>');
+}
+function katmanAc(html){ $('katmanKutu').innerHTML=html; $('katman').classList.remove('gizle') }
+function katmanKapat(){ $('katman').classList.add('gizle') }
 
+/* =================== başlat =================== */
+(function(){
+  const kayit=localStorage.getItem('okey101_masa');
+  if(cfgAl()&&kayit){ MASA=kayit; kanalKur(); yenile() } else { lobiGoster() }
+})();
 </script>
 </body>
 </html>
