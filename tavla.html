@@ -432,7 +432,7 @@ function eylemCiz() {
 function noktaTikla(n) {
   if (!benimSira()) { bilgi('Sıra sende değil'); return; }
   if (kalanZar().length === 0) { bilgi('Önce zar at'); return; }
-  if (hedefGosterim[n] !== undefined && secilenKaynak !== null) { hamleYap(secilenKaynak, hedefGosterim[n]); return; }
+  if (hedefGosterim[n] !== undefined && secilenKaynak !== null) { hamleYap(secilenKaynak, n); return; }
   const p = tahtaP(), renk = benimRenk();
   if (p[n] * (renk === 'w' ? 1 : -1) > 0) {
     if (barSayi(renk) > 0) { bilgi('Önce bardaki taşını gir'); return; }
@@ -451,7 +451,7 @@ function barTikla() {
 }
 function tepsiTikla() {
   if (!benimSira() || secilenKaynak === null) return;
-  if (hedefGosterim[-1] !== undefined) hamleYap(secilenKaynak, hedefGosterim[-1]);
+  if (hedefGosterim[-1] !== undefined) hamleYap(secilenKaynak, -1);
 }
 function zarTikla(d) {
   if (!benimSira() || kalanZar().length === 0) return;
