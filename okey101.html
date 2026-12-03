@@ -31,11 +31,11 @@ body{padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
 
 /* ---------- saha ---------- */
 .saha{display:flex;gap:5px;align-items:stretch}
-.yan{width:38px;flex:0 0 38px;display:flex;flex-direction:column;align-items:center;gap:4px;
+.yan{width:32px;flex:0 0 32px;display:flex;flex-direction:column;align-items:center;gap:4px;
   padding:5px 2px;border-radius:11px;background:linear-gradient(#0d1d3b,#070f22);
   border:1px solid rgba(120,160,230,.16);min-height:0}
-.yan .av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:12px;color:#10203f;background:linear-gradient(#e8f0ff,#9fb6e2);border:2px solid #fff;flex:0 0 26px}
+.yan .av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:11px;color:#10203f;background:linear-gradient(#e8f0ff,#9fb6e2);border:2px solid #fff;flex:0 0 24px}
 .yan.sira .av{box-shadow:0 0 0 2px var(--altin),0 0 12px rgba(232,191,98,.6)}
 .yan .dAd{font-size:9px;font-weight:800;writing-mode:vertical-rl;text-orientation:mixed;max-height:74px;
   overflow:hidden;white-space:nowrap;color:#dbe7ff}
@@ -113,14 +113,15 @@ body{padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
 .kalanK b{display:block;font-size:12px;color:#fff;background:rgba(0,0,0,.35);padding:0}
 
 /* ---------- raf (ıstaka) ---------- */
-.raf{position:relative;margin-top:6px;border-radius:9px;padding:4px 3px;flex:0 0 auto;
+.raf{position:relative;margin-top:6px;border-radius:9px;padding:5px 2px;flex:0 0 auto;
   background:linear-gradient(180deg,#c68f46,#9a6628 55%,#7d4f1c);
   border:1px solid #e0b477;box-shadow:inset 0 1px 0 #f0cfa0,0 3px 10px rgba(0,0,0,.45)}
-.rafIc{display:flex;align-items:center;gap:3px}
-.rafOrta{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:0 1px}
-.rafYan{width:30px;flex:0 0 30px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.elSatir{display:flex;justify-content:center;align-items:flex-end;gap:1px;height:38px}
-.dizBtn{width:30px;flex:0 0 30px;border:0;border-radius:5px;padding:3px 1px;font-family:inherit;font-weight:900;
+.rafIc{display:flex;align-items:center;gap:2px}
+.rafOrta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:0 2px}
+.elSatirlar{display:flex;flex-direction:column;gap:3px;width:100%;align-items:center}
+.rafYan{width:26px;flex:0 0 26px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.elSatir{display:flex;justify-content:center;align-items:flex-end;gap:3px;width:100%}
+.dizBtn{width:26px;flex:0 0 26px;border:0;border-radius:5px;padding:3px 1px;font-family:inherit;font-weight:900;
   font-size:7.5px;line-height:1.15;color:#3b2406;cursor:pointer;
   background:linear-gradient(#ffe9ad,#dcae46);box-shadow:0 1px 0 #7d5511}
 .dizBtn:active{transform:translateY(1px)}
@@ -132,7 +133,11 @@ body{padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
   background:linear-gradient(180deg,var(--tas),#efe2c6);border:1px solid var(--tas-kenar);
   box-shadow:0 1px 0 #a8916a,inset 0 1px 0 #fff;color:#1d1d1d;
   display:flex;align-items:center;justify-content:center;transition:transform .1s;cursor:pointer;font-family:inherit}
-.elSatir .tas{width:28px;height:38px;font-size:15px}
+.elSatir .tas{width:32px;height:45px;font-size:17px;border-radius:5px;touch-action:none}
+.rafOrta .tas{touch-action:none}
+.rafOrta .tas .nokta{width:6px;height:6px;left:4px;bottom:3px}
+.tas.tutuldu{box-shadow:0 0 0 2px #ffe9a8,0 6px 12px rgba(0,0,0,.5);transform:translateY(-4px);z-index:5}
+#elim.diziyor .tas{transition:none}
 .tas .nokta{position:absolute;left:3px;bottom:2px;width:5px;height:5px;border-radius:50%}
 .tas.r0{color:#cf3324}.tas.r1{color:#1d5cbe}.tas.r2{color:#0f7a3c}.tas.r3{color:#a06d00}
 .tas.r0 .nokta{background:#cf3324}.tas.r1 .nokta{background:#1d5cbe}
@@ -275,8 +280,7 @@ label{font-size:12px;color:#a9c0ec;display:block;margin:8px 0 4px}
               <button class="dizBtn" onclick="diz('cift')" id="dizCift">ÇİFT<br>DİZ</button>
             </div>
             <div class="rafOrta">
-              <div class="elSatir" id="elimAlt"></div>
-              <div class="elSatir" id="elim"></div>
+              <div class="elSatirlar" id="elim"></div>
             </div>
             <div class="rafYan">
               <button class="dizBtn on" onclick="diz('seri')" id="dizSeri">SERİ<br>DİZ</button>
@@ -288,6 +292,7 @@ label{font-size:12px;color:#a9c0ec;display:block;margin:8px 0 4px}
       <div class="yan" id="sagKoltuk"></div>
     </div>
 
+    <div class="ipucu" id="dizIpucu" style="font-size:10.5px;margin:5px 4px 0;color:#c8a261">Taşları parmağınla sürükleyerek istediğin gibi dizebilirsin.</div>
     <div class="siraCubuk" id="siraCubuk"></div>
     <div id="acPanel" class="acPanel gizle"></div>
     <div id="aksiyon" class="altAksiyon"></div>
@@ -328,7 +333,7 @@ function tasHtml(id,ek){
   const st=(ek&&ek.stil)?' style="'+ek.stil+'"':'';
   const yazi=t.sahte?'★':t.deger;
   const dis=(ek&&ek.tik!==false)?' onclick="'+((ek&&ek.tik)||'tasTik')+'('+id+')"':'';
-  return '<button class="'+cls+'"'+st+dis+'>'+yazi+
+  return '<button class="'+cls+'" data-tas="'+id+'"'+st+dis+'>'+yazi+
     '<span class="nokta"></span>'+(okey?'<span class="kucuk" style="position:absolute;right:1px;top:0;font-size:6px;color:#8a6a12">o</span>':'')+'</button>';
 }
 function grupDeger(ids,tip){
@@ -372,7 +377,7 @@ function grupDeger(ids,tip){
 let sec=[], mod='el', bekleyen=[], sonElNo=null, acKip='seri', dizim='seri';
 function secTemizle(){ sec=[]; mod='el'; bekleyen=[] }
 function geriAl(){ if(mod==='ac'&&bekleyen.length){ bekleyen.pop(); ciz(); return } secTemizle(); ciz() }
-function diz(t){ dizim=t; ciz() }
+function diz(t){ dizim=t; EL_SIRA=[]; ciz() }
 function menuAc(){
   if(!D) return;
   const o=D.oyun||{};
@@ -390,7 +395,7 @@ async function yenile(){
   try{
     const d=await rpc('okey101_durum',{p_masa:MASA});
     D=d; OKEY=d.oyun&&d.oyun.okey!=null?Number(d.oyun.okey):-1;
-    if(sonElNo!==null&&sonElNo!==d.masa.el_no){ secTemizle() }
+    if(sonElNo!==null&&sonElNo!==d.masa.el_no){ secTemizle(); EL_SIRA=[] }
     sonElNo=d.masa.el_no;
     if(d.el&&d.el.length){ const varOlan=d.el.map(Number); sec=sec.filter(x=>varOlan.includes(Number(x))) }
     $('oturumYok').classList.add('gizle'); $('lobi').classList.add('gizle'); $('masaEkran').classList.remove('gizle');
@@ -429,7 +434,7 @@ async function masaKur(){
   });
 }
 async function masayaKatil(){
-  const kod=($('katilKod').value||'').replace(/\\D/g,'');
+  const kod=($('katilKod').value||'').replace(/\D/g,'');
   if(kod.length!==6) return hata('6 haneli oda kodunu yaz.');
   islemYap(async()=>{
     const r=await rpc('okey101_masaya_katil',{p_kod:kod,p_ad:(cfgAl()&&CFG.nick)||'Oyuncu'});
@@ -462,6 +467,7 @@ function kanalKur(){
   }catch(e){}
 }
 setInterval(()=>{ if(MASA && document.visibilityState==='visible') yenile() }, 2600);
+window.addEventListener('resize',()=>{ if(D&&D.el) cizElim() });
 
 /* =================== çizim =================== */
 function oyuncu(k){ return ((D.oyun&&D.oyun.oyuncular)||[]).find(x=>Number(x.koltuk)===Number(k)) }
@@ -551,36 +557,104 @@ function cizPerler(){
   }).join('');
 }
 
-function boyutla(n,id){
-  const kap=$(id); if(!kap) return;
+const RAF_BOSLUK=3;
+let EL_SIRA=[];
+function elSirala(a,b){
+  const ta=tasNesne(a),tb=tasNesne(b);
+  if(ta.sahte!==tb.sahte) return ta.sahte?1:-1;
+  if(dizim==='cift'){ if(ta.deger!==tb.deger) return ta.deger-tb.deger; return ta.renk-tb.renk }
+  if(ta.renk!==tb.renk) return ta.renk-tb.renk;
+  return ta.deger-tb.deger;
+}
+function eldeSirala(el){
+  const tutulan=EL_SIRA.filter(id=>el.indexOf(id)>=0);
+  const yeni=el.filter(id=>EL_SIRA.indexOf(id)<0).sort(elSirala);
+  EL_SIRA=tutulan.concat(yeni);
+  return EL_SIRA;
+}
+function satirBol(liste){
+  const n=liste.length; if(!n) return [];
+  const adet=Math.max(2,Math.min(4,Math.ceil(n/6)));
+  const temel=Math.floor(n/adet), kalan=n-temel*adet, satirlar=[];
+  let i=0;
+  for(let s=0;s<adet;s++){
+    const boy=temel+(s<kalan?1:0);
+    if(boy>0){ satirlar.push(liste.slice(i,i+boy)); i+=boy }
+  }
+  return satirlar;
+}
+function rafBoyut(satirlar){
+  const kap=$('elim'); if(!kap) return;
   const w=kap.clientWidth||0;
-  if(!n||!w) return;
-  const tw=Math.max(18,Math.min(30,Math.floor((w-(n-1)*1-2)/n)));
-  const th=Math.round(tw*1.36);
-  kap.querySelectorAll('.tas').forEach(t=>{ t.style.width=tw+'px'; t.style.height=th+'px';
-    t.style.fontSize=Math.max(10,Math.round(tw*0.54))+'px'; });
+  if(!w||!satirlar.length) return;
+  const per=Math.max.apply(null,satirlar.map(s=>s.length));
+  let tw=Math.floor((w-(per-1)*RAF_BOSLUK-2)/per);
+  tw=Math.max(22,Math.min(38,tw));
+  const th=Math.round(tw*1.4), fs=Math.max(12,Math.round(tw*0.58));
+  kap.querySelectorAll('.tas').forEach(t=>{ t.style.width=tw+'px'; t.style.height=th+'px'; t.style.fontSize=fs+'px' });
 }
 function cizElim(){
   const el=(D.el||[]).map(Number);
-  const sirali=el.slice().sort((a,b)=>{
-    const ta=tasNesne(a),tb=tasNesne(b);
-    if(ta.sahte!==tb.sahte) return ta.sahte?1:-1;
-    if(dizim==='cift'){ if(ta.deger!==tb.deger) return ta.deger-tb.deger; return ta.renk-tb.renk }
-    if(ta.renk!==tb.renk) return ta.renk-tb.renk;
-    return ta.deger-tb.deger;
-  });
-  const yari=Math.ceil(sirali.length/2);
-  const ustSatir=sirali.slice(0,yari), altSatir=sirali.slice(yari);
-  const diz=(arr)=>arr.map(id=>tasHtml(id,{sec:sec.includes(id)})).join('');
-  $('elim').innerHTML = ustSatir.length?diz(ustSatir):'<div class="elBos">Elin boş</div>';
-  $('elimAlt').innerHTML = altSatir.length?diz(altSatir):'';
-  boyutla(ustSatir.length,'elim'); boyutla(altSatir.length,'elimAlt');
+  const sirali=eldeSirala(el);
+  const satirlar=satirBol(sirali);
+  const kap=$('elim');
+  kap.innerHTML = satirlar.length
+    ? satirlar.map(s=>'<div class="elSatir">'+s.map(id=>tasHtml(id,{sec:sec.includes(id)})).join('')+'</div>').join('')
+    : '<div class="elBos">Elin boş</div>';
+  rafBoyut(satirlar);
   $('dizCift').classList.toggle('on',dizim==='cift');
   $('dizSeri').classList.toggle('on',dizim==='seri');
   let toplam=0;
   sirali.forEach(id=>{ const t=tasNesne(id); if(!t.sahte && !okeyMi(id)) toplam+=t.deger });
   $('kalanSayi').textContent=toplam;
 }
+
+/* ---- taşları elle dizme (sürükle) ---- */
+let suruk=null, tiklamaYoksay=false;
+function tasBul(x,y){
+  const hepsi=document.querySelectorAll('#elim .tas');
+  for(let i=0;i<hepsi.length;i++){
+    const r=hepsi[i].getBoundingClientRect();
+    if(x>=r.left-3&&x<=r.right+3&&y>=r.top-3&&y<=r.bottom+3) return hepsi[i];
+  }
+  return null;
+}
+function tutulduIsaretle(id){
+  const a=document.querySelector('#elim .tas[data-tas="'+id+'"]');
+  if(a) a.classList.add('tutuldu');
+}
+document.addEventListener('pointerdown',function(e){
+  const t=e.target&&e.target.closest?e.target.closest('#elim .tas'):null;
+  if(!t||!t.dataset.tas) return;
+  suruk={id:Number(t.dataset.tas),x:e.clientX,y:e.clientY,aktif:false};
+},{passive:true});
+document.addEventListener('pointermove',function(e){
+  if(!suruk) return;
+  if(!suruk.aktif){
+    if(Math.abs(e.clientX-suruk.x)<7&&Math.abs(e.clientY-suruk.y)<7) return;
+    suruk.aktif=true;
+    const k=$('elim'); if(k) k.classList.add('diziyor');
+    tutulduIsaretle(suruk.id);
+  }
+  const hedef=tasBul(e.clientX,e.clientY);
+  if(hedef&&Number(hedef.dataset.tas)!==suruk.id){
+    const i=EL_SIRA.indexOf(suruk.id), j=EL_SIRA.indexOf(Number(hedef.dataset.tas));
+    if(i>=0&&j>=0&&i!==j){
+      EL_SIRA.splice(i,1); EL_SIRA.splice(j,0,suruk.id);
+      cizElim(); tutulduIsaretle(suruk.id);
+    }
+  }
+  if(e.cancelable) e.preventDefault();
+},{passive:false});
+function surukBitir(){
+  if(!suruk) return;
+  const oldu=suruk.aktif; suruk=null;
+  const k=$('elim'); if(k) k.classList.remove('diziyor');
+  document.querySelectorAll('#elim .tutuldu').forEach(t=>t.classList.remove('tutuldu'));
+  if(oldu){ tiklamaYoksay=true; setTimeout(()=>{tiklamaYoksay=false},300); cizElim() }
+}
+document.addEventListener('pointerup',surukBitir);
+document.addEventListener('pointercancel',surukBitir);
 
 function cizLobi(){
   const ks=D.koltuklar||[];
@@ -636,6 +710,7 @@ function cizAcPanel(){
 
 /* =================== seçim ve açma =================== */
 function tasTik(id){
+  if(tiklamaYoksay) return;
   id=Number(id);
   if(!D||D.masa.durum!=='oynaniyor') return;
   if(mod==='ac'||mod==='isle'){
