@@ -10,16 +10,16 @@ html,body{margin:0;height:100%;color:#fff8e7;font-family:-apple-system,Roboto,Ar
 body{background:
   radial-gradient(ellipse at 50% 100%,rgba(255,170,90,.55) 0,rgba(255,170,90,0) 55%),
   linear-gradient(#2c4a7a 0%,#6f8fb8 42%,#f2b58a 70%,#2b3d5c 100%);}
-#app{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));gap:8px}
+#app{max-width:480px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:6px}
 .ust{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rozet{background:rgba(20,30,60,.55);border:1px solid rgba(255,240,200,.35);border-radius:14px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap}
 .rozet small{display:block;font-size:10px;color:#ffe9b0;font-weight:700}
 h1{margin:0;font-size:17px;text-align:center;color:#ffe9b0;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 
 /* Tahta */
-.tahta{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:linear-gradient(#fff7e6,#f3e2bf);border-radius:18px;padding:14px 10px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 0 4px #d9b87c;overflow:hidden}
-.satir{display:flex;gap:4px;justify-content:center}
-.kutu{width:34px;height:34px;border-radius:8px;background:#e6d2a6;border:2px solid #c9a863;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;color:#4b3412;box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}
+.tahta{flex:0 0 auto;max-height:33vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:linear-gradient(#fff7e6,#f3e2bf);border-radius:16px;padding:9px 8px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 0 4px #d9b87c;overflow:auto}
+.satir{display:flex;gap:3px;justify-content:center}
+.kutu{width:clamp(19px,6vw,32px);height:clamp(19px,6vw,32px);border-radius:6px;background:#e6d2a6;border:2px solid #c9a863;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(13px,3.8vw,19px);color:#4b3412;box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}
 .kutu.dolu{background:linear-gradient(#ffd98a,#f0b257);border-color:#b97d2c;color:#3b2406;box-shadow:0 2px 0 #9a6410}
 .kutu.ipucu{background:linear-gradient(#cfe8ff,#9dc7f0);border-color:#5b8fc7;color:#173b66}
 .kutu.yeni{animation:parla .9s ease-out}
@@ -27,10 +27,14 @@ h1{margin:0;font-size:17px;text-align:center;color:#ffe9b0;text-shadow:0 2px 6px
 .mesaj{min-height:20px;text-align:center;font-weight:800;color:#4b3412;font-size:14px}
 
 /* Çark */
-.cark{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.22),rgba(20,30,60,.5));box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,236,190,.4)}
-.harf{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7de,#f1d49a 70%,#dcae62);color:#4b3412;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;box-shadow:0 4px 8px rgba(0,0,0,.35);cursor:pointer;z-index:2}
+.cark{position:relative;flex:0 0 auto;width:min(68vw,36vh,270px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.22),rgba(20,30,60,.5));box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,236,190,.4)}
+.harf{position:absolute;width:clamp(42px,13vw,56px);height:clamp(42px,13vw,56px);margin:calc(clamp(42px,13vw,56px) / -2) 0 0 calc(clamp(42px,13vw,56px) / -2);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7de,#f1d49a 70%,#dcae62);color:#4b3412;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(19px,5.5vw,24px);box-shadow:0 4px 8px rgba(0,0,0,.35);cursor:pointer;z-index:2}
 .harf.secili{background:radial-gradient(circle at 40% 35%,#ffd3a3,#ff9f5a 70%,#d9703a);color:#fff;transform:scale(1.08)}
-.merkez{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:120px;text-align:center;font-weight:900;font-size:22px;color:#ffe9b0;text-shadow:0 2px 6px rgba(0,0,0,.5);letter-spacing:2px;z-index:1}
+.merkez{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:120px;text-align:center;font-weight:900;font-size:clamp(17px,5vw,22px);color:#ffe9b0;text-shadow:0 2px 6px rgba(0,0,0,.5);letter-spacing:2px;z-index:1}
+.merkez small{display:block;font-size:10px;letter-spacing:.4px;color:#ffe9b0;opacity:.85;font-weight:700;margin-top:3px}
+.dene{display:none;margin:5px auto 0;border:0;border-radius:9px;padding:5px 12px;background:linear-gradient(#ffe89a,#efb02a);color:#3a2203;font-weight:900;font-size:11px;font-family:inherit;box-shadow:0 3px 0 #9a6910;cursor:pointer}
+.dene.on{display:block}
+.dene:active{transform:translateY(1px);box-shadow:0 2px 0 #9a6910}
 #yol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
 /* Alt düğmeler */
@@ -58,7 +62,7 @@ h1{margin:0;font-size:17px;text-align:center;color:#ffe9b0;text-shadow:0 2px 6px
 
   <div class="cark" id="cark">
     <svg id="yol" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="yolCizgi" points="" fill="none" stroke="#ffb36b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg>
-    <div class="merkez" id="merkez"></div>
+    <div class="merkez"><span id="merkezKelime"></span><button class="dene" id="dene" onclick="dene()">✓ Kelimeyi dene</button><small id="merkezIpucu">harflere dokun</small></div>
   </div>
 
   <div class="alt">
@@ -158,7 +162,9 @@ function carkCiz() {
     d.textContent = h;
     kok.appendChild(d);
   });
-  $('merkez').textContent = durum.secim.map((i) => durum.harfSirasi[i]).join('');
+  $('merkezKelime').textContent = durum.secim.map((i) => durum.harfSirasi[i]).join('');
+  $('dene').classList.toggle('on', durum.secim.length >= 2);
+  $('merkezIpucu').textContent = durum.secim.length >= 2 ? 'bırakınca dene' : 'harflere dokun';
   yolCiz();
 }
 function yolCiz() {
@@ -171,8 +177,8 @@ function yolCiz() {
   $('yolCizgi').setAttribute('points', pts);
 }
 
-// Parmakla kaydırma: harflere sırayla değerek kelime yapılır
-let surukleme = false;
+// Hem parmakla kaydırma hem tek tek dokunma: harflere dokun, ortadaki ✓ ile dene.
+let surukleme = false, gezindi = false;
 function carkBaglan() {
   const kok = $('cark');
   const harfAl = (ev) => {
@@ -183,8 +189,10 @@ function carkBaglan() {
   kok.addEventListener('pointerdown', (ev) => {
     const i = harfAl(ev);
     if (i === null) return;
-    surukleme = true;
-    durum.secim = [i];
+    surukleme = true; gezindi = false;
+    const son = durum.secim[durum.secim.length - 1];
+    if (i === son) durum.secim.pop();
+    else if (!durum.secim.includes(i)) durum.secim.push(i);
     carkCiz();
     try { kok.setPointerCapture(ev.pointerId); } catch (e) { /* yok say */ }
   });
@@ -192,20 +200,27 @@ function carkBaglan() {
     if (!surukleme) return;
     const i = harfAl(ev);
     if (i === null) return;
-    if (!durum.secim.includes(i)) { durum.secim.push(i); carkCiz(); }
-    else if (durum.secim.length > 1 && durum.secim[durum.secim.length - 2] === i) { durum.secim.pop(); carkCiz(); }
+    if (!durum.secim.includes(i)) { durum.secim.push(i); gezindi = true; carkCiz(); }
+    else if (durum.secim.length > 1 && durum.secim[durum.secim.length - 2] === i) { durum.secim.pop(); gezindi = true; carkCiz(); }
   });
   const bitir = () => {
     if (!surukleme) return;
     surukleme = false;
-    const kelime = TR(durum.secim.map((i) => durum.harfSirasi[i]).join(''));
-    durum.secim = [];
-    carkCiz();
-    if (kelime.length >= 2) kelimeDene(kelime);
+    if (gezindi) kelimeYap();
+    else carkCiz();
   };
   kok.addEventListener('pointerup', bitir);
   kok.addEventListener('pointercancel', bitir);
 }
+
+function kelimeYap() {
+  if (durum.secim.length < 2) return;
+  const kelime = TR(durum.secim.map((i) => durum.harfSirasi[i]).join(''));
+  durum.secim = [];
+  carkCiz();
+  kelimeDene(kelime);
+}
+function dene() { kelimeYap(); }
 
 /* ---------- Kelime kontrolü ---------- */
 function kelimeDene(kelime) {
