@@ -107,25 +107,24 @@ body{padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
 .dBtn.yesil{background:linear-gradient(#1f7a53,#0e4530);border-color:#57d79c;color:#d9ffec}
 .dBtn:disabled{opacity:.42}
 
-.kalanK{width:32px;border:1px solid rgba(232,191,98,.5);border-radius:5px;overflow:hidden;text-align:center;
-  background:linear-gradient(#22375f,#0d1a33)}
-.kalanK span{display:block;font-size:6.5px;color:#ffd98a;letter-spacing:.3px;padding-top:1px}
-.kalanK b{display:block;font-size:12px;color:#fff;background:rgba(0,0,0,.35);padding:0}
+.kalanK{display:flex;align-items:center;gap:4px;border:1px solid rgba(232,191,98,.65);border-radius:5px;
+  background:linear-gradient(#22375f,#0d1a33);padding:2px 6px;line-height:1}
+.kalanK span{font-size:7px;color:#ffd98a;letter-spacing:.3px}
+.kalanK b{font-size:11.5px;color:#fff}
 
 /* ---------- raf (ıstaka) ---------- */
-.raf{position:relative;margin-top:6px;border-radius:9px;padding:5px 2px;flex:0 0 auto;
+.raf{position:relative;margin:5px -7px 0;border-radius:9px;padding:3px 2px 5px;flex:0 0 auto;
   background:linear-gradient(180deg,#c68f46,#9a6628 55%,#7d4f1c);
   border:1px solid #e0b477;box-shadow:inset 0 1px 0 #f0cfa0,0 3px 10px rgba(0,0,0,.45)}
-.rafIc{display:flex;align-items:center;gap:2px}
-.rafOrta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:0 2px}
-.elSatirlar{display:flex;flex-direction:column;gap:3px;width:100%;align-items:center}
-.rafYan{width:26px;flex:0 0 26px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.elSatir{display:flex;justify-content:center;align-items:flex-end;gap:3px;width:100%}
-.dizBtn{width:26px;flex:0 0 26px;border:0;border-radius:5px;padding:3px 1px;font-family:inherit;font-weight:900;
-  font-size:7.5px;line-height:1.15;color:#3b2406;cursor:pointer;
+.rafUst{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 1px 3px;min-height:19px}
+.rafDiz{display:flex;gap:4px}
+.elSatirlar{display:flex;flex-direction:column;gap:2px;width:100%;align-items:center}
+.elSatir{display:flex;justify-content:center;align-items:flex-end;gap:2px;width:100%}
+.dizBtn{border:0;border-radius:5px;padding:3px 7px;font-family:inherit;font-weight:900;
+  font-size:8.5px;line-height:1.1;letter-spacing:.2px;color:#3b2406;cursor:pointer;
   background:linear-gradient(#ffe9ad,#dcae46);box-shadow:0 1px 0 #7d5511}
 .dizBtn:active{transform:translateY(1px)}
-.dizBtn.on{box-shadow:0 0 0 2px #fff3c4 inset}
+.dizBtn.on{box-shadow:0 0 0 2px #fff3c4 inset,0 1px 0 #7d5511}
 .elBos{width:100%;text-align:center;font-size:10px;color:#5c3a12;font-weight:700}
 
 /* ---------- taş ---------- */
@@ -135,7 +134,7 @@ body{padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
   display:flex;align-items:center;justify-content:center;transition:transform .1s;cursor:pointer;font-family:inherit}
 .elSatir .tas{width:32px;height:45px;font-size:17px;border-radius:5px;touch-action:none}
 .rafOrta .tas{touch-action:none}
-.rafOrta .tas .nokta{width:6px;height:6px;left:4px;bottom:3px}
+.raf .tas .nokta{width:6px;height:6px;left:4px;bottom:3px}
 .tas.tutuldu{box-shadow:0 0 0 2px #ffe9a8,0 6px 12px rgba(0,0,0,.5);transform:translateY(-4px);z-index:5}
 #elim.diziyor .tas{transition:none}
 .tas .nokta{position:absolute;left:3px;bottom:2px;width:5px;height:5px;border-radius:50%}
@@ -273,23 +272,20 @@ label{font-size:12px;color:#a9c0ec;display:block;margin:8px 0 4px}
           </div>
         </div>
 
-        <div class="raf">
-          <div class="rafIc">
-            <div class="rafYan">
-              <div class="kalanK"><span>KALAN</span><b id="kalanSayi">0</b></div>
-              <button class="dizBtn" onclick="diz('cift')" id="dizCift">ÇİFT<br>DİZ</button>
-            </div>
-            <div class="rafOrta">
-              <div class="elSatirlar" id="elim"></div>
-            </div>
-            <div class="rafYan">
-              <button class="dizBtn on" onclick="diz('seri')" id="dizSeri">SERİ<br>DİZ</button>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div class="yan" id="sagKoltuk"></div>
+    </div>
+
+    <div class="raf">
+      <div class="rafUst">
+        <div class="kalanK"><span>KALAN</span><b id="kalanSayi">0</b></div>
+        <div class="rafDiz">
+          <button class="dizBtn" onclick="diz('cift')" id="dizCift">ÇİFT DİZ</button>
+          <button class="dizBtn on" onclick="diz('seri')" id="dizSeri">SERİ DİZ</button>
+        </div>
+      </div>
+      <div class="elSatirlar" id="elim"></div>
     </div>
 
     <div class="ipucu" id="dizIpucu" style="font-size:10.5px;margin:5px 4px 0;color:#c8a261">Taşları parmağınla sürükleyerek istediğin gibi dizebilirsin.</div>
@@ -574,13 +570,8 @@ function eldeSirala(el){
 }
 function satirBol(liste){
   const n=liste.length; if(!n) return [];
-  const adet=Math.max(2,Math.min(4,Math.ceil(n/6)));
-  const temel=Math.floor(n/adet), kalan=n-temel*adet, satirlar=[];
-  let i=0;
-  for(let s=0;s<adet;s++){
-    const boy=temel+(s<kalan?1:0);
-    if(boy>0){ satirlar.push(liste.slice(i,i+boy)); i+=boy }
-  }
+  const adet=n<=11?1:2, temel=Math.ceil(n/adet), satirlar=[];
+  for(let i=0;i<n;i+=temel) satirlar.push(liste.slice(i,i+temel));
   return satirlar;
 }
 function rafBoyut(satirlar){
@@ -589,8 +580,8 @@ function rafBoyut(satirlar){
   if(!w||!satirlar.length) return;
   const per=Math.max.apply(null,satirlar.map(s=>s.length));
   let tw=Math.floor((w-(per-1)*RAF_BOSLUK-2)/per);
-  tw=Math.max(22,Math.min(38,tw));
-  const th=Math.round(tw*1.4), fs=Math.max(12,Math.round(tw*0.58));
+  tw=Math.max(24,Math.min(46,tw));
+  const th=Math.round(tw*1.4), fs=Math.max(12,Math.round(tw*0.56));
   kap.querySelectorAll('.tas').forEach(t=>{ t.style.width=tw+'px'; t.style.height=th+'px'; t.style.fontSize=fs+'px' });
 }
 function cizElim(){
