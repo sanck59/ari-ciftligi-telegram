@@ -49,6 +49,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#7fd14a;color:#4a2f10;
 #bekle .orb2{width:52px;height:52px;border-radius:50%;border:6px solid rgba(255,255,255,.5);border-top-color:#c46f00;animation:orb 1s linear infinite}
 #bekle p{margin:0;font-size:14px;line-height:1.5;max-width:280px}
 #bekle button{margin-top:6px;border:0;border-radius:14px;background:linear-gradient(#ffd85a,#f0a81c);color:#3b2406;font-weight:900;font-size:15px;padding:12px 22px;box-shadow:0 3px 0 #9a6410}
+#bekle.gizle{display:none!important}
 </style>
 </head>
 <body>
@@ -325,7 +326,7 @@ function bekleHata(mesaj){
   $('bekle').querySelector('.orb2').classList.add('gizle');
   $('bekleBtn').classList.remove('gizle');
 }
-let deneme=0;
+let deneme=0,uyari=false;
 function basla(){
   if(!CFG){
     CFG=cfgOku();
@@ -333,14 +334,10 @@ function basla(){
   }
   if(!CFG){
     deneme++;
-    if(deneme<=20){setTimeout(basla,250);return}
-    // Bağlantı hiç gelmedi: bir kez sessizce yenile, olmazsa anlaşılır bir ekran göster.
-    let s=0;try{s=Number(sessionStorage.getItem('ari_deneme')||0)}catch(e){}
-    if(s<2){try{sessionStorage.setItem('ari_deneme',String(s+1))}catch(e){};location.reload();return}
-    bekleHata('Oyun bağlantısı kurulamadı 😕<br><br>Genelde tek dokunuşla düzelir. Olmazsa uygulamayı kapatıp yeniden aç.');
-    return;
+    // Bağlantı bilgisi bazen gecikmeli gelir: sayfayı yenilemeden sürekli dene.
+    if(deneme===24&&!uyari){uyari=true;bekleHata('Bağlantı bekleniyor…<br><br>Biraz uzun sürdü. Dilersen yeniden dene ya da uygulamayı kapatıp aç.')}
+    setTimeout(basla,250);return;
   }
-  try{sessionStorage.removeItem('ari_deneme')}catch(e){}
   bekleKapat();
   (async()=>{
     try{yon=!!(await rpc('bal_area_manager_mi'))}catch(e){yon=false}
