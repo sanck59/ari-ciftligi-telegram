@@ -94,7 +94,6 @@ const PAL=[['#9be36b','#8fd95f','#a9ea78'],['#7fd14a','#74c941','#8bd856'],['#df
 const BAS={magaza:'🛒 Mağaza',kovan:'🐝 Kovan',pazar:'🏪 Pazar',hasat:'🧺 Hasat',siparis:'📜 Siparişler',vadi:'⛰️ Vadi'};
 const S=24,DX=Math.sqrt(3)*S,DY=1.5*S,CX=190,CY=285;
 // Sunucudan gelen üst sınırlar (eski sürümlerle uyum için varsayılan değerler)
-const mxK=()=>(d&&d.azami_kovan)||20;
 const mxA=()=>(d&&d.azami_alan)||50;
 let d=null,alindi=0,kilit=false,sekme='',vadiSek='hedef',imzaM='',imzaP='',sonYukle=0;
 let yon=false,ex={},talepler=[];
@@ -230,12 +229,9 @@ function panel(){
       h+='<div class="bas">'+SEZ[sz][1]+' '+SEZ[sz][0]+(sz===d.sezon?' · şimdi':'')+'</div><div class="kt">'+l.map(t=>'<div class="satir"><span class="e">'+(t.emoji||'🌼')+'</span><div class="g"><b>'+t.ad+'</b><small>+'+num(t.hiz*d.kovan)+' kg/dk (kovan Sv '+d.kovan+')</small></div>'+btn(num(t.fiyat)+' 🪙','dik',0,'data-t="'+t.tur+'"'+(dolu>=mxA()?' disabled':''))+'</div>').join('')+'</div>';
     });
   }else if(sekme==='kovan'){
-    const mk=mxK(),son=mk-d.kovan;
-    h='<div class="kt"><div class="say">Seviye <b>'+d.kovan+'/'+mk+'</b></div><div class="alt">Depo kapasitesi: '+num(d.kapasite)+' kg · Üretim: '+num(d.dk_uretim)+' kg/dk</div>'+
-      (d.kovan>=mk?'<div class="alt">🏆 Kovan en yüksek seviyede.</div>':
-        '<div class="alt">Sıradaki seviye: <b>'+num(200*(d.kovan+1))+' kg depo</b> · <b>'+num(d.dk_uretim*(d.kovan+1)/d.kovan)+' kg/dk</b> üretim</div>'+
-        btn('Yükselt · '+num(d.kovan_maliyet)+' 🪙','kovan'))+
-      (son>0&&son<=3?'<div class="alt" style="margin:6px 0 0">🔥 Bitmesine '+son+' seviye kaldı!</div>':'')+'</div>';
+    h='<div class="kt"><div class="say">🐝 Kovan: <b>'+d.kovan+'</b></div><div class="alt">Depo kapasitesi: '+num(d.kapasite)+' kg · Üretim: '+num(d.dk_uretim)+' kg/dk</div>'+
+      '<div class="alt">Yeni kovan gelince: <b>+200 kg depo</b> · <b>+'+num(d.dk_uretim/Math.max(1,d.kovan))+' kg/dk</b> üretim</div>'+
+      btn('＋ Kovan ekle · '+num(d.kovan_maliyet)+' 🪙','kovan')+'</div>';
   }else if(sekme==='pazar'){
     h='<div class="kt"><div class="say"><b>'+num(dp)+'</b> / '+num(d.kapasite)+' kg · fiyat '+d.fiyat+' 🪙/kg</div><div class="bar"><u style="width:'+Math.min(100,d.gunluk_coin/d.gunluk_limit*100)+'%"></u></div><div class="alt" style="margin:4px 0 8px">Bugünkü satış: '+num(d.gunluk_coin)+' / '+num(d.gunluk_limit)+' 🪙</div>'+
       [[.25,'%25'],[.5,'%50'],[1,'Hepsi']].map(x=>{const kg=Math.floor(dp*x[0]*10)/10;const c=Math.min(Math.floor(kg*d.fiyat),kal);return btn(x[1]+' · +'+num(c)+' 🪙','sat',0,'data-kg="'+kg+'"'+(kg<=0||kal<=0?' disabled':''))}).join('')+'</div>';
