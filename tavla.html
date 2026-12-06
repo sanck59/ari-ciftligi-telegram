@@ -420,6 +420,10 @@ function eylemCiz() {
     ekle(sahibi ? 'Masayı kapat' : 'Masadan ayrıl', ayrilBekle, true);
     return;
   }
+  if (masa.durum === 'bitti') {
+    if (masa.oyuncular.some((o) => o.id === cfgAl().uid)) ekle('🔄 Yeni oyun', yeniOyun);
+    return;
+  }
   if (masa.durum !== 'oynaniyor' || !benimSira()) return;
   if (kalanZar().length === 0) {
     ekle('Zar at', zarAt);
@@ -482,6 +486,7 @@ function zarAt() {
 }
 const baslat = () => islem(() => rpc('tavla_baslat', { p_masa: masaId }));
 const ayrilBekle = () => islem(() => rpc('masa_ayril', { p_masa: masaId }).then(() => lobiyeDon()));
+const yeniOyun = () => islem(() => rpc('tavla_yeniden', { p_masa: masaId }));
 
 (async () => {
   hata('Bağlanıyor…');
